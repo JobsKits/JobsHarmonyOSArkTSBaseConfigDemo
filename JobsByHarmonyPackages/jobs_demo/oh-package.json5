@@ -1,0 +1,7 @@
+{
+  "name": "jobs_demo",
+  "version": "1.0.0",
+  "description": "Jobs local ArkTS catalog, preferences and shared demo logic",
+  "main": "Index.ets",
+  "dependencies": {}
+}

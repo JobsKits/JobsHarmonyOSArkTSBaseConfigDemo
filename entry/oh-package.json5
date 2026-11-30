@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "dependencies": {
+    "jobs_advanced_messages": "file:../JobsByHarmonyPackages/jobs_advanced_messages",
+    "jobs_demo": "file:../JobsByHarmonyPackages/jobs_demo",
+    "jobs_media_source_sheet": "file:../JobsByHarmonyPackages/jobs_media_source_sheet"
+  }
+}

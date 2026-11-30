@@ -1,0 +1,8 @@
+{
+  "name": "jobs_harmonyos_base_config_demo",
+  "version": "1.0.0",
+  "modelVersion": "6.1.1",
+  "description": "Jobs native HarmonyOS ArkUI Demo",
+  "dependencies": {},
+  "hooks": { "postInstall": "node Tools/postinstall.mjs" }
+}

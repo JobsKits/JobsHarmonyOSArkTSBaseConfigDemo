@@ -1,0 +1,32 @@
+{
+  "app": {
+    "products": [{
+      "name": "default",
+      "runtimeOS": "HarmonyOS",
+      "compatibleSdkVersion": "5.0.0(12)",
+      "compileSdkVersion": "6.1.1(24)",
+      "targetSdkVersion": "6.1.1(24)",
+      "buildOption": {
+        "strictMode": {
+          "useNormalizedOHMUrl": true,
+          "caseSensitiveCheck": true
+        }
+      }
+    }],
+    "buildModeSet": [{ "name": "debug" }, { "name": "release" }]
+  },
+  "modules": [{
+    "name": "entry",
+    "srcPath": "./entry",
+    "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+  }, {
+    "name": "jobs_demo",
+    "srcPath": "./JobsByHarmonyPackages/jobs_demo"
+  }, {
+    "name": "jobs_advanced_messages",
+    "srcPath": "./JobsByHarmonyPackages/jobs_advanced_messages"
+  }, {
+    "name": "jobs_media_source_sheet",
+    "srcPath": "./JobsByHarmonyPackages/jobs_media_source_sheet"
+  }]
+}

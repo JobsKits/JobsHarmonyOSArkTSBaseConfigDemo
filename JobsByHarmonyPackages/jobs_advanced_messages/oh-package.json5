@@ -1,0 +1,7 @@
+{
+  "name": "jobs_advanced_messages",
+  "version": "1.0.0",
+  "description": "Jobs ArkUI editable message list and grid",
+  "main": "Index.ets",
+  "dependencies": {}
+}

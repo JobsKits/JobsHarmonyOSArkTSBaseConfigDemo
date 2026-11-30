@@ -1,0 +1,5 @@
+{
+  "modelVersion": "6.1.1",
+  "dependencies": { "@ohos/hvigor-ohos-plugin": "6.24.2" },
+  "execution": { "daemon": false, "incremental": true, "parallel": true }
+}
