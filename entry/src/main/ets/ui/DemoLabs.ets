@@ -1,5 +1,7 @@
 import { pasteboard } from '@kit.BasicServicesKit';
 import { DemoPreferences, Palette, StoredRecord, implementedKind, paletteFor, remainingSeconds } from 'jobs_demo';
+import { MicroAppLab } from './MicroAppLab';
+import { DemoAction } from './DemoAction';
 
 interface CheckedPerson {
   name?: string;
@@ -260,15 +262,6 @@ export struct DemoLabs {
   }
 
   @Builder
-  private action(title: string, action: () => void, primary: boolean = false, enabled: boolean = true) {
-    Button(title, { type: ButtonType.Normal })
-      .constraintSize({ minHeight: 43 }).padding({ left: 13, right: 13, top: 7, bottom: 7 })
-      .fontSize(14).fontColor(primary ? this.palette.accentText : this.palette.accent)
-      .backgroundColor(primary ? this.palette.accent : this.palette.surface).borderRadius(9)
-      .enabled(enabled).opacity(enabled ? 1 : 0.5).onClick(action);
-  }
-
-  @Builder
   private caption(title: string) {
     Text(title).fontSize(13).fontColor(this.palette.muted).width('100%');
   }
@@ -281,14 +274,33 @@ export struct DemoLabs {
     if (this.isProgress()) {
       Progress({ value: this.value, total: 100, type: this.demoId === 'FTDashboadDemoVC' ? ProgressType.Ring : ProgressType.Linear })
         .color(this.palette.accent).backgroundColor(this.palette.surface).height(40).width('100%');
-      this.action(this.reverse ? '切换正向' : '切换反向', () => { this.reverse = !this.reverse; this.resetTimer(); });
+      DemoAction({
+        label: this.reverse ? '切换正向' : '切换反向',
+        palette: this.palette,
+        onTap: () => { this.reverse = !this.reverse; this.resetTimer(); }
+      });
     }
     if (this.demoId !== 'ClockDemoVC') {
       Row({ space: 8 }) {
-        this.action(this.running ? '暂停' : '开始', () => this.actionTimer(), true);
-        this.action('重置', () => this.resetTimer());
+        DemoAction({
+          label: this.running ? '暂停' : '开始',
+          palette: this.palette,
+          primary: true,
+          onTap: () => this.actionTimer()
+        });
+        DemoAction({
+          label: '重置',
+          palette: this.palette,
+          onTap: () => this.resetTimer()
+        });
         if (!this.isProgress() && !this.isCountdown()) {
-          this.action('记次', () => { this.laps = [this.timeLabel(), ...this.laps].slice(0, 12); }, false, this.running);
+          DemoAction({
+            label: '记次',
+            palette: this.palette,
+            primary: false,
+            active: this.running,
+            onTap: () => { this.laps = [this.timeLabel(), ...this.laps].slice(0, 12); }
+          });
         }
       }.width('100%');
       ForEach(this.laps, (lap: string, index: number) => {
@@ -305,11 +317,38 @@ export struct DemoLabs {
     TextInput({ text: this.age, placeholder: '输入年龄' }).type(InputType.Number).maxLength(3)
       .fontColor(this.palette.text).backgroundColor(this.palette.surface).onChange(value => { this.age = value; });
     Flex({ wrap: FlexWrap.Wrap }) {
-      this.action('新增', () => this.changeRecord(false), true);
-      this.action('修改选中项', () => this.changeRecord(true), false, !!this.selected);
-      this.action('删除选中项', () => this.confirmDelete(false), false, !!this.selected);
-      this.action('查询全部', () => { this.rows = this.preferences?.records(this.demoId) ?? []; this.feedback = '已查询'; });
-      if (this.demoId === 'WCDBDemoVC') this.action('清空记录', () => this.confirmDelete(true), false, this.rows.length > 0);
+      DemoAction({
+        label: '新增',
+        palette: this.palette,
+        primary: true,
+        onTap: () => this.changeRecord(false)
+      });
+      DemoAction({
+        label: '修改选中项',
+        palette: this.palette,
+        primary: false,
+        active: !!this.selected,
+        onTap: () => this.changeRecord(true)
+      });
+      DemoAction({
+        label: '删除选中项',
+        palette: this.palette,
+        primary: false,
+        active: !!this.selected,
+        onTap: () => this.confirmDelete(false)
+      });
+      DemoAction({
+        label: '查询全部',
+        palette: this.palette,
+        onTap: () => { this.rows = this.preferences?.records(this.demoId) ?? []; this.feedback = '已查询'; }
+      });
+      if (this.demoId === 'WCDBDemoVC') DemoAction({
+        label: '清空记录',
+        palette: this.palette,
+        primary: false,
+        active: this.rows.length > 0,
+        onTap: () => this.confirmDelete(true)
+      });
     }.width('100%');
     this.caption(this.rows.length === 0 ? '暂无数据' : String(this.rows.length) + ' 条记录');
     ForEach(this.rows, (row: StoredRecord) => {
@@ -335,53 +374,124 @@ export struct DemoLabs {
         TextInput({ text: this.secret, placeholder: '输入密码' }).height(46).maxLength(120)
           .type(this.reveal ? InputType.Normal : InputType.Password)
           .fontColor(this.palette.text).backgroundColor(this.palette.surface).onChange(value => { this.secret = value; });
-        this.action(this.reveal ? '隐藏密码' : '显示密码', () => { this.reveal = !this.reveal; });
+        DemoAction({
+          label: this.reveal ? '隐藏密码' : '显示密码',
+          palette: this.palette,
+          onTap: () => { this.reveal = !this.reveal; }
+        });
       }
     }
     this.caption('已输入 ' + String(this.input.length) + ' 个字符');
     if (this.kind() === 'draft') {
       Row({ space: 8 }) {
-        this.action('保存草稿', () => { this.preferences?.save('draft.text', this.input); this.feedback = '草稿已保存'; }, true);
-        this.action('模拟发布', () => {
-          this.input = '';
-          this.preferences?.save('draft.text', '');
-          this.feedback = '已在本机完成演示发布';
-        }, false, !!this.input.trim());
+        DemoAction({
+          label: '保存草稿',
+          palette: this.palette,
+          primary: true,
+          onTap: () => { this.preferences?.save('draft.text', this.input); this.feedback = '草稿已保存'; }
+        });
+        DemoAction({
+          label: '模拟发布',
+          palette: this.palette,
+          primary: false,
+          active: !!this.input.trim(),
+          onTap: () => {
+            this.input = '';
+            this.preferences?.save('draft.text', '');
+            this.feedback = '已在本机完成演示发布';
+          }
+        });
       }
     } else if (this.demoId === 'JobsSwiftSearcherDemoVC') {
       Row({ space: 8 }) {
-        this.action('搜索', () => this.saveQuery(), true, !!this.input.trim());
-        this.action('清空历史', () => { this.history = []; this.preferences?.saveList('native.search.history', []); });
+        DemoAction({
+          label: '搜索',
+          palette: this.palette,
+          primary: true,
+          active: !!this.input.trim(),
+          onTap: () => this.saveQuery()
+        });
+        DemoAction({
+          label: '清空历史',
+          palette: this.palette,
+          onTap: () => { this.history = []; this.preferences?.saveList('native.search.history', []); }
+        });
       }
       ForEach(this.history, (term: string) => {
-        this.action(term, () => { this.input = term; this.saveQuery(); });
+        DemoAction({
+          label: term,
+          palette: this.palette,
+          onTap: () => { this.input = term; this.saveQuery(); }
+        });
       }, (term: string) => term);
     } else {
       Row({ space: 8 }) {
-        this.action('清空', () => { this.input = ''; this.secret = ''; });
-        this.action('收起键盘', () => this.getUIContext().getFocusController().clearFocus());
+        DemoAction({
+          label: '清空',
+          palette: this.palette,
+          onTap: () => { this.input = ''; this.secret = ''; }
+        });
+        DemoAction({
+          label: '收起键盘',
+          palette: this.palette,
+          onTap: () => this.getUIContext().getFocusController().clearFocus()
+        });
       }
     }
   }
 
   @Builder
   private buttonDemo() {
-    if (this.demoId === 'UIAlertDemoVC') this.action('打开对话框', () => this.showAlert(), true);
-    else if (this.demoId === 'ToastDemoVC') this.action('显示提示', () => this.showToast(), true);
+    if (this.demoId === 'UIAlertDemoVC') DemoAction({
+      label: '打开对话框',
+      palette: this.palette,
+      primary: true,
+      onTap: () => this.showAlert()
+    });
+    else if (this.demoId === 'ToastDemoVC') DemoAction({
+      label: '显示提示',
+      palette: this.palette,
+      primary: true,
+      onTap: () => this.showToast()
+    });
     else if (this.demoId === 'JobsContextMenuDemoVC' || this.demoId === 'FSPopoverDemoVC') {
-      this.action(this.choices ? '收起选项' : '打开选项', () => { this.choices = !this.choices; }, true);
+      DemoAction({
+        label: this.choices ? '收起选项' : '打开选项',
+        palette: this.palette,
+        primary: true,
+        onTap: () => { this.choices = !this.choices; }
+      });
       if (this.choices) {
         ForEach(['选项一', '选项二', '选项三'], (item: string) => {
-          this.action(item, () => { this.feedback = '已选择 ' + item; this.choices = false; });
+          DemoAction({
+            label: item,
+            palette: this.palette,
+            onTap: () => { this.feedback = '已选择 ' + item; this.choices = false; }
+          });
         }, (item: string) => item);
       }
     } else {
       Text(String(this.value)).fontSize(40).fontWeight(FontWeight.Bold).fontColor(this.palette.accent)
         .textAlign(TextAlign.Center).width('100%').padding(22).backgroundColor(this.palette.surface).borderRadius(12);
       Row({ space: 8 }) {
-        this.action('－', () => { this.value -= 1; this.feedback = '已减少'; }, false, this.value > 0);
-        this.action('＋', () => { this.value += 1; this.feedback = '已点按 ' + String(this.value) + ' 次'; }, true);
-        this.action('重置', () => { this.value = 0; this.feedback = '已重置'; });
+        DemoAction({
+          label: '－',
+          palette: this.palette,
+          primary: false,
+          active: this.value > 0,
+          onTap: () => { this.value -= 1; this.feedback = '已减少'; }
+        });
+        DemoAction({
+          label: '＋',
+          palette: this.palette,
+          primary: true,
+          onTap: () => { this.value += 1; this.feedback = '已点按 ' + String(this.value) + ' 次'; }
+        });
+        DemoAction({
+          label: '重置',
+          palette: this.palette,
+          onTap: () => { this.value = 0; this.feedback = '已重置'; }
+        });
       }
       if (this.demoId === 'JobsControlEventsDemoVC') {
         Button('长按响应').backgroundColor(this.palette.surface).fontColor(this.palette.accent)
@@ -396,10 +506,30 @@ export struct DemoLabs {
       TextInput({ text: this.input, placeholder: '输入的内容' }).maxLength(24).fontColor(this.palette.text)
         .backgroundColor(this.palette.surface).onChange(value => { this.input = value; });
       Flex({ wrap: FlexWrap.Wrap }) {
-        this.action('朝左', () => { this.angle = -90; }, this.angle === -90);
-        this.action('朝上', () => { this.angle = 0; }, this.angle === 0);
-        this.action('朝右', () => { this.angle = 90; }, this.angle === 90);
-        this.action('朝下', () => { this.angle = 180; }, this.angle === 180);
+        DemoAction({
+          label: '朝左',
+          palette: this.palette,
+          primary: this.angle === -90,
+          onTap: () => { this.angle = -90; }
+        });
+        DemoAction({
+          label: '朝上',
+          palette: this.palette,
+          primary: this.angle === 0,
+          onTap: () => { this.angle = 0; }
+        });
+        DemoAction({
+          label: '朝右',
+          palette: this.palette,
+          primary: this.angle === 90,
+          onTap: () => { this.angle = 90; }
+        });
+        DemoAction({
+          label: '朝下',
+          palette: this.palette,
+          primary: this.angle === 180,
+          onTap: () => { this.angle = 180; }
+        });
       }.width('100%');
       Column() {
         Text(this.input || '输入的内容').fontSize(19).fontWeight(FontWeight.Bold).fontColor(this.palette.accent)
@@ -426,13 +556,24 @@ export struct DemoLabs {
   @Builder
   private utilityDemo() {
     if (this.demoId === 'JobsRandomNumberDemoVC') {
-      this.action('生成随机数', () => this.randomize(), true);
+      DemoAction({
+        label: '生成随机数',
+        palette: this.palette,
+        primary: true,
+        onTap: () => this.randomize()
+      });
     } else {
       TextArea({ text: this.input, placeholder: '输入内容' }).height(116).maxLength(2000)
         .fontColor(this.palette.text).backgroundColor(this.palette.surface).onChange(value => { this.input = value; });
       if (this.demoId === 'JobsClipboardCueDemoVC') {
         Row({ space: 8 }) {
-          this.action('复制', () => this.copy(), true, !!this.input);
+          DemoAction({
+            label: '复制',
+            palette: this.palette,
+            primary: true,
+            active: !!this.input,
+            onTap: () => this.copy()
+          });
           PasteButton().padding(10).onClick((_event, result) => {
             if (result === PasteButtonOnClickResult.SUCCESS) this.readClipboard();
             else this.feedback = '未获剪贴板临时读取授权';
@@ -440,14 +581,33 @@ export struct DemoLabs {
         }
       } else if (this.demoId === 'SafeCodableDemoVC') {
         Row({ space: 8 }) {
-          this.action('解码 JSON', () => this.safeDecode(), true, !!this.input);
-          this.action('填入示例', () => { this.input = '{"name":null,"age":"24"}'; });
+          DemoAction({
+            label: '解码 JSON',
+            palette: this.palette,
+            primary: true,
+            active: !!this.input,
+            onTap: () => this.safeDecode()
+          });
+          DemoAction({
+            label: '填入示例',
+            palette: this.palette,
+            onTap: () => { this.input = '{"name":null,"age":"24"}'; }
+          });
         }
       } else {
         this.caption('游程编码示例。重复字符以字符和次数表示。');
         Row({ space: 8 }) {
-          this.action(this.decode ? '切换为压缩' : '切换为解压', () => { this.decode = !this.decode; });
-          this.action(this.decode ? '解压' : '压缩', () => this.archive(), true);
+          DemoAction({
+            label: this.decode ? '切换为压缩' : '切换为解压',
+            palette: this.palette,
+            onTap: () => { this.decode = !this.decode; }
+          });
+          DemoAction({
+            label: this.decode ? '解压' : '压缩',
+            palette: this.palette,
+            primary: true,
+            onTap: () => this.archive()
+          });
         }
       }
     }
@@ -458,21 +618,25 @@ export struct DemoLabs {
   }
 
   build() {
-    Scroll() {
-      Column({ space: 12 }) {
-        if (this.kind() === 'timer') this.timerDemo();
-        else if (this.kind() === 'storage') this.storageDemo();
-        else if (this.kind() === 'input' || this.kind() === 'draft') this.formContent();
-        else if (this.kind() === 'button') this.buttonDemo();
-        else if (this.kind() === 'text') this.textDemo();
-        else if (this.kind() === 'utility') this.utilityDemo();
-        else {
-          Text('此 Demo 待移植').width('100%').textAlign(TextAlign.Center).fontSize(18)
-            .fontColor(this.palette.text).padding({ top: 58 });
-          Text(this.demoId).width('100%').textAlign(TextAlign.Center).fontSize(12).fontColor(this.palette.muted);
-        }
-        if (this.feedback) this.caption(this.feedback);
-      }.width('100%').alignItems(HorizontalAlign.Start).padding(16);
-    }.width('100%').layoutWeight(1);
+    if (this.kind() === 'microapp') {
+      MicroAppLab({ palette: this.palette, preferences: this.preferences });
+    } else {
+      Scroll() {
+        Column({ space: 12 }) {
+          if (this.kind() === 'timer') this.timerDemo();
+          else if (this.kind() === 'storage') this.storageDemo();
+          else if (this.kind() === 'input' || this.kind() === 'draft') this.formContent();
+          else if (this.kind() === 'button') this.buttonDemo();
+          else if (this.kind() === 'text') this.textDemo();
+          else if (this.kind() === 'utility') this.utilityDemo();
+          else {
+            Text('此 Demo 待移植').width('100%').textAlign(TextAlign.Center).fontSize(18)
+              .fontColor(this.palette.text).padding({ top: 58 });
+            Text(this.demoId).width('100%').textAlign(TextAlign.Center).fontSize(12).fontColor(this.palette.muted);
+          }
+          if (this.feedback) this.caption(this.feedback);
+        }.width('100%').alignItems(HorizontalAlign.Start).padding(16);
+      }.width('100%').layoutWeight(1);
+    }
   }
 }

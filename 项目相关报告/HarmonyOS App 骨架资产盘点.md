@@ -6,17 +6,24 @@
 
 ---
 
-根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。保留 18 个分组与 169 条导航路由，49 条已接入、0 条部分实现、6 条为子目录、114 条待移植。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
+根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。包内目录为 18 个分组及 168 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
 
 ## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
 | 工程与安装 | Stage 入口使用 ArkTS 和 ArkUI。OHPM 的 `hooks.postInstall` 校验 HAR 实际解析位置、目录、文案与资源 | [Ability](../entry/src/main/ets/entryability/EntryAbility.ets)、[安装钩子](../Tools/postinstall.mjs) |
-| 首页与开屏 | 开屏默认启用，可跳过。首组默认展开，首页分类可展开和置顶，顶部入口进入搜索、设置和抽屉 | [首页](../entry/src/main/ets/pages/Index.ets) |
+| 首页与开屏 | 本地图片开屏默认启用，可跳过。首页左侧打开抽屉，导航中间显示图标和双行标题，右侧功能菜单含搜索、全部展开或收缩、设置。首组默认展开，分组以编号、名称、条目数与状态展示，长按可管理置顶。 | [首页](../entry/src/main/ets/pages/Index.ets) |
+| 悬浮控件 | 首页显示蓝色时间、紫色列表跳转和橙色旋转计时入口。时钟显示偏好默认开，可长按拖动与释放吸边，点按进入独立世界时钟页。时制默认 24 小时，切换后持久化。紫色入口切换列表顶部与尾部，橙色入口点按暂停和恢复本次计时。 | [首页](../entry/src/main/ets/pages/Index.ets) |
+| 搜索 | 经右侧功能菜单进入独占搜索，显示输入框及取消。结果按实际首页分组和编号呈现，可按名称、类名及分组匹配。搜索历史保存在 Preferences，清空前确认，取消恢复原列表位置。 | [搜索](../entry/src/main/ets/pages/Index.ets) |
+| 侧滑抽屉 | 左侧导航按钮或边缘手势打开半屏抽屉。安装日期显示在图标下方，提供用户信息、崩溃日志、最近使用、设置及关于。点击遮罩关闭。主列表默认跟随位移，可在设置持久化固定模式。崩溃日志当前为空态，日志采集待接入。 | [抽屉](../entry/src/main/ets/pages/Index.ets) |
+| 设置 | 白天采用浅灰页底及白色分组。通用行显示当前状态，点击主题行按跟随系统、白天、黑夜循环。语言、开屏内容及列表文字策略从各组展开，开屏素材当前提供本地图片。默认直接进入 Demo 列表，可切换保存在本机的三项 TabBar。 | [设置](../entry/src/main/ets/pages/Index.ets) |
 | 偏好 | 默认主题、语言跟随系统。系统配置由 Ability 通知界面。主题、语言、置顶、搜索记录及近期条目通过设备 Preferences 保存 | [Ability](../entry/src/main/ets/entryability/EntryAbility.ets)、[本地 HAR](../JobsByHarmonyPackages/jobs_demo/src/main/ets/DemoCore.ets) |
 | 本地模块 | 私有 HAR 管理 Swift 路由、翻译映射、持久化、主题及可复用逻辑。随 App 源码交付 | [HAR 包定义](../JobsByHarmonyPackages/jobs_demo/oh-package.json5)、[entry 本地依赖](../entry/oh-package.json5) |
 | 资源与刷新 | 目录及图标来自包内 rawfile。时钟、开屏和 Demo 内部计时在页面退出时释放 | [App 页面](../entry/src/main/ets/pages/Index.ets)、[资源](../entry/src/main/resources/rawfile/) |
+| WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 Network Kit 原生 WebSocket。 | [连接与页面](../entry/src/main/ets/ui/NetworkLab.ets) |
+| 微应用白名单桥接 | 从首组进入本地 ArkWeb 教学页。默认加载随包 HTML，宿主仅开放读取宿主信息和保存草稿，保存前校验 1–140 字。草稿保存在本机 Preferences，重新加载时恢复，页面退出时注销 JS 接口。 | [ArkTS 宿主](../entry/src/main/ets/ui/MicroAppLab.ets)、[业务页](../entry/src/main/resources/rawfile/microapp-lesson.html) |
+| 自动巡检 | 从工程根运行 Python 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。 | [巡检入口](../Tools/inspect_app.py/README.md) |
 
 ## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -32,11 +39,14 @@
 
 | 验证项 | 证据范围 |
 | --- | --- |
+| 2026-12-02 首页及公共界面对照 | DevEco CLI 编译、unsigned HAP 校验及鸿蒙模拟器安装通过。已实屏核对首页、右侧功能菜单、左抽屉和从抽屉进入设置后返回。主题行按跟随系统、白天、黑夜循环，即时更新当前值。黑夜模式冷启动后保留，测试结束恢复跟随系统。搜索打开时触发系统输入法首次启用授权，关键字输入和结果交互待复验。 |
+| 2026-12-02 逐 Demo 复查 | 调试 HAP 使用逐路由 ID 打开页面并校验标题标识及页面结构。168 条中 52 条打开功能页、6 条打开子目录、110 条显示待移植。另通过模拟器点按验证微应用宿主回包及草稿、倒计时开始／暂停／重置、一般站内信详情、随机数生成。每项实际验证范围见逐路由表。 |
+| 2026-12-01 WebSocket、巡检与本仓 CI | DevEco 6.1.1.280、API 24、JDK 17 编译并核对 unsigned HAP。HDC 未列出目标，签名安装和设备收发待验。巡检已通过 HDC 隔离夹具，覆盖成功、无效截图及多目标分流。本仓 workflow 通过 actionlint。 |
 | Finder 配置与拉取（2026-11-28） | 通过更新后的 JobsFrontendTools 自动发现本机 DevEco CLI。OHPM 6.1.2.268、Hvigor 6.24.2 可用，配置与拉取均返回 0。OHPM 安装钩子验证了本地 HAR、169 条 Demo 路由、翻译与资源。 |
 | 独立构建 | 在改名后的独立源码快照中，用 DevEco CLI 6.1.1.280、SDK API 24、JDK 17 完成 OHPM 安装、postInstall、ArkTS 编译和 HAP 打包 |
 | 包内容 | unsigned HAP 压缩校验、应用标识 `com.jobs.harmonyos`、ArkTS 字节码和随包目录资源已核查。HAP、日志与摘要见本机 `build/LanguageSplitRegression/` |
-| 运行 | 当前 HDC 无已连接设备。待验证签名、安装、设备联网和实机交互 |
-| 托管构建 | workflow 语义及脚本在本机校验，GitHub 托管运行待触发。 [HarmonyOS Actions](../../.github/workflows/harmony-native-demo-build.yml) |
+| 运行 | HarmonyOS 6.1.1（API 24）模拟器已完成安装和本轮界面检查。签名真机、设备联网和平台特有手势仍待逐项验收。 |
+| 托管构建 | workflow 语义及脚本在本机校验，GitHub 托管运行待触发。 [HarmonyOS Actions](../.github/workflows/native-harmonyos-build.yml) |
 
 ## 四、<span id="profile-interactions-20261128">头像与认证本地 HAR</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

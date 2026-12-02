@@ -9,7 +9,7 @@ export struct NetworkLab {
   @Prop palette: Palette = paletteFor('system', false);
   @State private method: string = 'GET';
   @State private url: string = 'https://httpbin.org/anything';
-  @State private socketUrl: string = '';
+  @State private socketUrl: string = 'ws://192.168.1.15:8765';
   @State private draft: string = '';
   @State private requestBody: string = '{"name":"Jobs","client":"HarmonyOS"}';
   @State private busy: boolean = false;
@@ -134,11 +134,23 @@ export struct NetworkLab {
     this.socketState = '未连接';
   }
 
+  private isSocketTarget(target: string): boolean {
+    if (/^wss:\/\/[^/?#\s@]+(?:[/?][^#\s]*)?$/.test(target)) return true;
+    const address = /^ws:\/\/([0-9]{1,3}(?:\.[0-9]{1,3}){3})(?::[0-9]{1,5})?(?:[/?][^#\s]*)?$/.exec(target);
+    if (!address) return false;
+    const parts = address[1].split('.');
+    if (parts.some(part => Number(part) > 255 || (part.length > 1 && part.startsWith('0')))) return false;
+    const first = Number(parts[0]);
+    const second = Number(parts[1]);
+    return first === 10 || first === 127 || (first === 172 && second >= 16 && second <= 31) ||
+      (first === 192 && second === 168) || (first === 169 && second === 254);
+  }
+
   private openSocket(): void {
     if (this.socket) return;
     const target = this.socketUrl.trim();
-    if (!/^wss:\/\/[^/\s@]+(?:[/?#]\S*)?$/i.test(target)) {
-      this.status = '请输入有效的 WSS 地址';
+    if (!this.isSocketTarget(target)) {
+      this.status = '请输入局域网 IPv4 的 ws:// 地址或有效的 wss:// 地址';
       return;
     }
     this.status = '';
@@ -195,13 +207,13 @@ export struct NetworkLab {
 
   private sendSocket(): void {
     const socket = this.socket;
-    const message = this.draft.trim();
-    if (!socket || this.socketState !== '已连接' || !message) return;
+    const message = this.draft;
+    if (!socket || this.socketState !== '已连接' || !message.trim()) return;
     try {
       socket.send(message).then(success => {
         if (this.socket !== socket) return;
         this.addLog(success ? '发送 · ' + message : '发送失败');
-        if (success && this.draft.trim() === message) this.draft = '';
+        if (success && this.draft === message) this.draft = '';
       }).catch((error: BusinessError) => {
         if (this.socket === socket) this.addLog('发送失败 · ' + error.message);
       });
@@ -220,8 +232,10 @@ export struct NetworkLab {
 
   @Builder
   private socketPanel() {
+    Text('同一局域网内，填写电脑终端显示的地址再连接。').fontSize(13)
+      .width('100%').fontColor(this.palette.muted);
     Text(this.socketState).width('100%').fontColor(this.palette.accent).fontWeight(FontWeight.Bold);
-    TextInput({ text: this.socketUrl, placeholder: 'wss://your-test-server.example' }).width('100%')
+    TextInput({ text: this.socketUrl, placeholder: 'WebSocket 地址' }).width('100%')
       .fontColor(this.palette.text).backgroundColor(this.palette.surface).maxLength(1024)
       .enabled(this.socketState === '未连接')
       .onChange(value => { this.socketUrl = value; });

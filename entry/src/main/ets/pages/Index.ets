@@ -5,6 +5,8 @@ import {
   implementedKind, nextTheme, paletteFor
 } from 'jobs_demo';
 import { DemoLabs } from '../ui/DemoLabs';
+import { CatalogLabel } from '../ui/CatalogLabel';
+import { SettingsRow } from '../ui/SettingsRow';
 import { ProfileInteractionsLab } from '../ui/ProfileInteractionsLab';
 import { NetworkLab } from '../ui/NetworkLab';
 import { TimerCenter } from '../ui/TimerCenter';
@@ -14,15 +16,40 @@ import { JobsMessageItem } from 'jobs_advanced_messages';
 const home: string = '@home';
 const search: string = '@search';
 const settings: string = '@settings';
+const worldClock: string = '@worldClock';
+const recentDemos: string = '@recentDemos';
+const userInfo: string = '@userInfo';
+const crashLog: string = '@crashLog';
 const ordinaryMessages: string = '@ordinaryMessages';
 const messageDetail: string = '@messageDetail';
 const messageDemoId: string = 'MessageListDemoVC';
+const microAppDemoId: string = 'JobsMicroApplicationDemoVC';
+const textStrategies: string[] = ['一般模式', '省略号模式', '缩小字体模式', '连续跑马灯', '左右来回滚动'];
+const pinnedGroupId: string = '@pinned';
+
+interface WorldTimeZone {
+  name: string;
+  zone: string;
+  abbreviation: string;
+}
+
+const worldTimeZones: WorldTimeZone[] = [
+  { name: '北京', zone: 'Asia/Shanghai', abbreviation: 'CST' },
+  { name: '东京', zone: 'Asia/Tokyo', abbreviation: 'JST' },
+  { name: '新加坡', zone: 'Asia/Singapore', abbreviation: 'SGT' },
+  { name: '伦敦', zone: 'Europe/London', abbreviation: 'GMT/BST' },
+  { name: '巴黎', zone: 'Europe/Paris', abbreviation: 'CET/CEST' },
+  { name: '纽约', zone: 'America/New_York', abbreviation: 'EST/EDT' },
+  { name: '洛杉矶', zone: 'America/Los_Angeles', abbreviation: 'PST/PDT' },
+  { name: '悉尼', zone: 'Australia/Sydney', abbreviation: 'AEST/AEDT' }
+];
 
 @Entry
 @Component
 struct Index {
   @StorageProp('jobsDemo.systemDark') systemDark: boolean = false;
   @StorageProp('jobsDemo.systemLanguage') systemLanguage: string = 'zh-Hans';
+  @StorageProp('jobsDemo.coverageRoute') @Watch('applyCoverageRoute') coverageRoute: string = '';
   @State private groups: CatalogEntry[] = [];
   @State private trail: string[] = [home];
   @State private theme: string = 'system';
@@ -35,20 +62,41 @@ struct Index {
   @State private collapseOnReturn: boolean = true;
   @State private returnToTop: boolean = true;
   @State private pinned: string[] = [];
+  @State private pinnedDemos: string[] = [];
   @State private expanded: string[] = [];
   @State private recent: string[] = [];
   @State private history: string[] = [];
   @State private query: string = '';
   @State private clock: string = '';
-  @State private world: boolean = false;
+  @State private now: number = Date.now();
+  @State private clock12Hour: boolean = false;
+  @State private drawerFollowsContent: boolean = true;
+  @State private tabBarEntry: boolean = false;
+  @State private activeTab: string = home;
+  @State private releaseTips: boolean = true;
+  @State private textStrategy: string = '连续跑马灯';
+  @State private settingsSections: string[] = [];
+  @State private screenWidth: number = 360;
+  @State private screenHeight: number = 720;
+  @State private clockX: number = 72;
+  @State private clockY: number = 92;
+  @State private spinCount: number = 0;
+  @State private spinPlaying: boolean = true;
+  @State private fusePressed: boolean = false;
   @State private startDate: string = '';
   @State private status: string = '';
   @State private selectedMessage: JobsMessageItem | undefined = undefined;
   private store?: CatalogStore;
   private preferences?: DemoPreferences;
   private readonly homeScroller: Scroller = new Scroller();
+  private readonly searchScroller: Scroller = new Scroller();
   private clockInterval: number = -1;
   private splashTimeout: number = -1;
+  private clockStartX: number = 72;
+  private clockStartY: number = 92;
+  private homeOffset: number = 0;
+  private homeAtEnd: boolean = false;
+  private pendingHomeRestore: boolean = false;
 
   aboutToAppear(): void {
     try {
@@ -60,12 +108,19 @@ struct Index {
       this.theme = this.preferences.string('theme', 'system');
       this.locale = this.preferences.string('language', 'system');
       this.pinned = this.preferences.list('pinned');
+      this.pinnedDemos = this.preferences.list('pinnedDemos');
+      if (this.pinnedDemos.length) this.expanded = [pinnedGroupId, ...this.expanded];
       this.recent = this.preferences.list('recent');
       this.history = this.preferences.list('history');
       this.showSplash = this.preferences.flag('splash');
       this.showClock = this.preferences.flag('clock');
       this.collapseOnReturn = this.preferences.flag('collapse');
       this.returnToTop = this.preferences.flag('top');
+      this.clock12Hour = this.preferences.flag('clock12Hour', false);
+      this.drawerFollowsContent = this.preferences.flag('drawerFollowsContent');
+      this.tabBarEntry = this.preferences.flag('tabBarEntry', false);
+      this.releaseTips = this.preferences.flag('releaseTips');
+      this.textStrategy = this.preferences.string('textStrategy', '连续跑马灯');
       this.startDate = this.preferences.string('installDate');
       if (!this.startDate) {
         this.startDate = new Date().toISOString().slice(0, 10);
@@ -75,6 +130,7 @@ struct Index {
       if (this.splash) this.splashTimeout = setTimeout(() => { this.splash = false; }, 1650);
       this.updateClock();
       this.clockInterval = setInterval(() => this.updateClock(), 1000);
+      this.applyCoverageRoute();
     } catch {
       this.status = '功能目录读取失败';
     }
@@ -95,7 +151,7 @@ struct Index {
       return true;
     }
     if (this.drawer) {
-      this.drawer = false;
+      this.toggleDrawer(false);
       return true;
     }
     if (this.trail.length > 1) {
@@ -111,6 +167,17 @@ struct Index {
 
   private color(): Palette {
     return paletteFor(this.theme, this.systemDark);
+  }
+
+  private applyCoverageRoute(): void {
+    if (!this.coverageRoute || !this.store?.find(this.coverageRoute)) return;
+    clearTimeout(this.splashTimeout);
+    this.splash = false;
+    this.drawer = false;
+    this.menu = '';
+    this.activeTab = home;
+    this.trail = [home, this.coverageRoute];
+    AppStorage.set('jobsDemo.coverageRoute', '');
   }
 
   private language(): string {
@@ -129,14 +196,28 @@ struct Index {
     if (this.mode() === home) return this.text('功能实验室');
     if (this.mode() === search) return this.text('搜索');
     if (this.mode() === settings) return this.text('设置');
+    if (this.mode() === worldClock) return this.text('世界时钟');
+    if (this.mode() === recentDemos) return this.text('最近使用');
+    if (this.mode() === userInfo) return this.text('用户信息');
+    if (this.mode() === crashLog) return this.text('崩溃日志');
     if (this.mode() === ordinaryMessages) return this.text('一般站内信消息');
     if (this.mode() === messageDetail) return this.selectedMessage?.title ?? this.text('消息');
+    if (this.mode() === microAppDemoId) return this.text('微应用 / Native-JS Bridge');
     return this.text(this.currentEntry()?.title ?? 'Demo');
   }
 
   private goto(route: string): void {
+    if (this.mode() === home && this.activeTab === home && !this.drawer) {
+      this.homeOffset = this.homeScroller.currentOffset().yOffset;
+    }
     this.drawer = false;
     this.menu = '';
+    if (route === search) {
+      this.query = '';
+      setTimeout(() => {
+        if (this.mode() === search) focusControl.requestFocus('jobs.search.input');
+      }, 80);
+    }
     this.trail = [...this.trail, route];
   }
 
@@ -144,10 +225,20 @@ struct Index {
     this.menu = '';
     this.drawer = false;
     if (this.trail.length < 2) return;
+    const departed = this.mode();
     this.trail = this.trail.slice(0, this.trail.length - 1);
-    if (this.mode() === home) {
-      if (this.collapseOnReturn) this.expanded = [];
-      if (this.returnToTop) this.homeScroller.scrollEdge(Edge.Top);
+    if (this.mode() === home && this.activeTab === home) {
+      if (this.store?.find(departed)) {
+        if (this.collapseOnReturn) this.expanded = [];
+        if (this.returnToTop) {
+          this.groups = this.store?.groups ?? this.groups;
+          this.homeOffset = 0;
+        }
+      }
+      this.pendingHomeRestore = true;
+    }
+    if (this.releaseTips && this.store?.find(departed)) {
+      this.toast(this.formatted('已退出 %@', this.text(this.store?.find(departed)?.title ?? departed)));
     }
   }
 
@@ -172,12 +263,112 @@ struct Index {
   }
 
   private togglePin(id: string): void {
-    this.pinned = this.pinned.includes(id) ? this.pinned.filter(item => item !== id) : [...this.pinned, id];
-    this.preferences?.saveList('pinned', this.pinned);
+    this.pinnedDemos = this.pinnedDemos.includes(id)
+      ? this.pinnedDemos.filter(item => item !== id) : [...this.pinnedDemos, id];
+    this.preferences?.saveList('pinnedDemos', this.pinnedDemos);
+    if (this.pinnedDemos.length && !this.expanded.includes(pinnedGroupId)) {
+      this.expanded = [pinnedGroupId, ...this.expanded];
+    }
   }
 
   private updateClock(): void {
-    this.clock = new Date().toLocaleTimeString();
+    this.now = Date.now();
+    this.clock = this.clockValue();
+    if (this.spinPlaying) this.spinCount = (this.spinCount + 1) % 3600;
+  }
+
+  private clockValue(zone?: string): string {
+    const date = new Date(this.now);
+    try {
+      return new Intl.DateTimeFormat(this.language(), {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: this.clock12Hour, timeZone: zone
+      }).format(date);
+    } catch {
+      return date.toLocaleTimeString();
+    }
+  }
+
+  private toast(message: string): void {
+    try {
+      this.getUIContext().getPromptAction().showToast({ message });
+    } catch {
+      // 页面切换后当前窗口可能暂时不可提示。
+    }
+  }
+
+  private toggleDrawer(visible: boolean): void {
+    this.menu = '';
+    this.getUIContext().animateTo({ duration: 220, curve: Curve.EaseOut }, () => {
+      this.drawer = visible;
+    });
+  }
+
+  private pinnedEntries(): CatalogEntry[] {
+    return this.pinnedDemos.map(id => this.store?.find(id)).filter(entry => entry !== undefined) as CatalogEntry[];
+  }
+
+  private groupRows(group: CatalogEntry, matched?: Set<string>): CatalogEntry[] {
+    const entries = group.children ?? [];
+    if (!matched) return entries.filter(entry => !this.pinnedDemos.includes(entry.id));
+    const rows: CatalogEntry[] = [];
+    entries.forEach((entry: CatalogEntry) => {
+      if (matched.has(entry.id)) rows.push(entry);
+      rows.push(...this.groupRows(entry, matched));
+    });
+    return rows;
+  }
+
+  private visibleGroups(query: string = ''): CatalogEntry[] {
+    const term = query.trim().toLowerCase();
+    const candidates = this.sortedGroups();
+    if (!term) return candidates.filter(group => this.groupRows(group).length > 0);
+    const matches = new Set((this.store?.search(term, this.language()) ?? []).map(entry => entry.id));
+    return candidates.map((group: CatalogEntry): CatalogEntry => {
+      const wholeGroup = this.text(group.title).toLowerCase().includes(term) || group.title.toLowerCase().includes(term);
+      return {
+        id: group.id,
+        title: group.title,
+        children: wholeGroup ? group.children : this.groupRows(group, matches)
+      };
+    }).filter(group => (group.children?.length ?? 0) > 0);
+  }
+
+  private groupNumber(group: CatalogEntry): string {
+    if (group.id === pinnedGroupId) return '1';
+    const visibleIndex = this.visibleGroups().findIndex(item => item.id === group.id);
+    const homeIndex = visibleIndex >= 0 ? visibleIndex : this.sortedGroups().findIndex(item => item.id === group.id);
+    return String(homeIndex + (this.pinnedDemos.length ? 2 : 1));
+  }
+
+  private toggleAllGroups(): void {
+    this.expanded = this.expanded.length ? [] : this.visibleGroups().map(group => group.id);
+    if (this.expanded.length && this.pinnedDemos.length) this.expanded = [pinnedGroupId, ...this.expanded];
+    this.menu = '';
+  }
+
+  private confirmHistoryClear(): void {
+    this.getUIContext().getPromptAction().showDialog({
+      title: this.text('清空搜索历史'),
+      message: this.text('确认清空搜索历史？'),
+      buttons: [
+        { text: this.text('取消'), color: this.color().text },
+        { text: this.text('清空'), color: this.color().danger }
+      ]
+    }).then(result => {
+      if (result.index === 1) {
+        this.history = [];
+        this.preferences?.saveList('history', []);
+      }
+    }).catch(() => {});
+  }
+
+  private formatted(key: string, value: string): string {
+    return this.text(key).replace('%@', value);
+  }
+
+  private toggleLegacyGroupPin(id: string): void {
+    this.pinned = this.pinned.includes(id) ? this.pinned.filter(item => item !== id) : [...this.pinned, id];
+    this.preferences?.saveList('pinned', this.pinned);
   }
 
   private setTheme(value: string): void {
@@ -214,212 +405,472 @@ struct Index {
     }
   }
 
+  private demoIcon(entry: CatalogEntry): string {
+    if (entry.id === 'JobsMicroApplicationDemoVC') return '▱';
+    if (entry.id === 'JobsMultiSessionDemoVC') return '①';
+    if (entry.id === 'JobsMPaaSDemoVC') return '⌘';
+    if (entry.id === 'JobsSandboxDemoVC') return '⬡';
+    if (entry.id === 'JobsPWADemoVC') return '✥';
+    const icon = entry.icon ?? '';
+    if (icon.includes('clock') || icon.includes('timer')) return '◷';
+    if (icon.includes('cylinder')) return '▤';
+    if (icon.includes('text')) return '≡';
+    if (icon.includes('network') || icon.includes('globe')) return '◎';
+    if (icon.includes('photo') || icon.includes('video')) return '▧';
+    if (icon.includes('person')) return '♙';
+    if (icon.includes('arrow')) return '↗';
+    if (icon.includes('envelope')) return '✉';
+    if (icon.includes('hand')) return '✋';
+    if (icon.includes('chart')) return '▥';
+    if (icon.includes('square')) return '▣';
+    return '◇';
+  }
+
+  private demoSubtitle(entry: CatalogEntry): string {
+    const subtitle = entry.subtitle ?? '';
+    return subtitle === entry.swiftType || subtitle === entry.id ? '' : subtitle;
+  }
+
+  @Builder
+  private navigationButton(glyph: string, label: string, id: string, action: () => void) {
+    Button({ type: ButtonType.Normal }) {
+      if (glyph === '⋯') {
+        Text(glyph).fontSize(18).fontColor(this.color().text).textAlign(TextAlign.Center)
+          .width(21).height(21).border({ width: 1.5, color: this.color().text }).borderRadius(11);
+      } else {
+        Text(glyph).fontSize(22).fontColor(this.color().text);
+      }
+    }.width(53).height(43).padding(0).borderRadius(24).backgroundColor(this.color().background)
+      .border({ width: 1, color: this.color().border, radius: 24 }).id(id)
+      .accessibilityText(this.text(label)).onClick(action);
+  }
+
   @Builder
   private header() {
-    Row({ space: 5 }) {
-      if (this.mode() === home) {
-        Image($rawfile('jobs_logo.png')).width(35).height(35).borderRadius(9).alt('Jobs');
-      } else {
-        Button('‹', { type: ButtonType.Normal })
-          .width(42).height(44).padding(0).fontSize(28).backgroundColor(this.color().surface).fontColor(this.color().accent)
-          .borderRadius(10).accessibilityText(this.text('返回')).onClick(() => this.goBack());
-      }
-      Column({ space: 3 }) {
-        Text(this.heading()).fontSize(this.mode() === home ? 20 : 18).fontWeight(FontWeight.Bold)
-          .fontColor(this.color().text).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
-        if (this.currentEntry()?.subtitle) {
-          Text(this.text(this.currentEntry()?.subtitle ?? '')).fontColor(this.color().muted).fontSize(11)
-            .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
+    Stack({ alignContent: Alignment.Center }) {
+      Column({ space: 2 }) {
+        if (this.mode() === home && this.activeTab === home) {
+          Row({ space: 5 }) {
+            Image($rawfile('jobs_logo.png')).width(20).height(20).borderRadius(5).alt('Jobs');
+            Text(this.text('功能实验室')).fontSize(16).fontWeight(FontWeight.Bold)
+              .fontColor(this.color().text).maxLines(1);
+          }.justifyContent(FlexAlign.Center);
+          Text('JobsHarmonyOSArkTSBaseConfigDemo').fontSize(10).fontColor(this.color().muted).maxLines(1);
+        } else {
+          Text(this.mode() === home ? this.text(this.activeTab === messageDemoId ? '消息' : '我的') : this.heading())
+            .fontSize(16).fontWeight(FontWeight.Bold).fontColor(this.color().text).textAlign(TextAlign.Center)
+            .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
+            .id('jobs.demo.page.' + this.mode());
+          if (this.mode() !== microAppDemoId && this.currentEntry()?.subtitle) {
+            Text(this.text(this.currentEntry()?.subtitle ?? '')).fontSize(10).fontColor(this.color().muted)
+              .textAlign(TextAlign.Center).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
+          }
         }
-      }.layoutWeight(1).alignItems(HorizontalAlign.Start);
-      if (this.mode() === home) {
-        Button('⌕', { type: ButtonType.Normal }).width(42).height(44).padding(0).borderRadius(10)
-          .fontSize(23).fontColor(this.color().accent).backgroundColor(this.color().surface)
-          .accessibilityText(this.text('搜索')).onClick(() => this.goto(search));
-        Button('◐', { type: ButtonType.Normal }).width(42).height(44).padding(0).borderRadius(10)
-          .fontSize(21).fontColor(this.color().accent).backgroundColor(this.color().surface)
-          .accessibilityText(this.text('主题')).onClick(() => { this.menu = this.menu === 'theme' ? '' : 'theme'; });
-        Button('🌐', { type: ButtonType.Normal }).width(42).height(44).padding(0).borderRadius(10)
-          .fontSize(16).fontColor(this.color().accent).backgroundColor(this.color().surface)
-          .accessibilityText(this.text('语言')).onClick(() => { this.menu = this.menu === 'language' ? '' : 'language'; });
-        Button('☰', { type: ButtonType.Normal }).width(42).height(44).padding(0).borderRadius(10)
-          .fontSize(18).fontColor(this.color().accent).backgroundColor(this.color().surface)
-          .accessibilityText(this.text('侧边栏')).onClick(() => { this.menu = ''; this.drawer = true; });
-      }
-    }.width('100%').padding({ left: 14, right: 14, top: 10, bottom: 10 }).backgroundColor(this.color().background);
-  }
-
-  @Builder
-  private choice(name: string, selected: boolean, action: () => void) {
-    Button({ type: ButtonType.Normal }) {
+      }.width('65%');
       Row() {
-        Text(name).fontSize(15).fontColor(this.color().text).layoutWeight(1).maxLines(1);
-        if (selected) Text('✓').fontSize(17).fontColor(this.color().accent);
-      }.width('100%');
-    }.height(44).width('100%').padding({ left: 13, right: 13 })
-      .backgroundColor(selected ? this.color().surface : this.color().raised).onClick(action);
+        if (this.mode() === home && this.activeTab === home) {
+          this.navigationButton('☷', '侧滑菜单', 'jobs.root.navigationMenu', () => this.toggleDrawer(!this.drawer));
+        } else if (this.mode() !== home) {
+          Button('‹ ' + this.text('返回'), { type: ButtonType.Normal })
+            .height(44).padding({ left: 3, right: 10 }).fontSize(15).fontColor(this.color().text)
+            .backgroundColor(Color.Transparent).id('jobs.navigation.back')
+            .accessibilityText(this.text('返回')).onClick(() => this.goBack());
+        }
+        Blank();
+        if (this.mode() === home && this.activeTab === home) {
+          this.navigationButton('⋯', '功能菜单', 'jobs.root.functionMenu.open', () => {
+            this.menu = this.menu === 'function' ? '' : 'function';
+          });
+        }
+      }.width('100%').height(50).padding({ left: 14, right: 14 });
+    }.width('100%').height(50).backgroundColor(this.color().background);
   }
 
   @Builder
-  private selector() {
-    Row() {
-      Scroll() {
-        Column() {
-          if (this.menu === 'theme') {
-            ForEach(['system', 'light', 'dark'], (theme: string) => {
-              this.choice(this.themeLabel(theme), this.theme === theme, () => this.setTheme(theme));
-            }, (theme: string) => theme);
-          } else {
-            ForEach(languageOptions, (option: LanguageOption) => {
-              this.choice(option.flag + ' ' + (option.id === 'system' ? this.text(option.name) : option.name),
-                this.locale === option.id, () => this.setLanguage(option.id));
-            }, (option: LanguageOption) => option.id);
-          }
-        }.width('100%');
-      }.width(218).constraintSize({ maxHeight: 280 }).borderRadius(12)
-        .backgroundColor(this.color().raised).border({ width: 1, color: this.color().border });
-    }.width('100%').justifyContent(FlexAlign.End).padding({ right: this.menu === 'theme' ? 101 : 55 });
+  private pinDemoMenu(id: string) {
+    Menu() {
+      MenuItem({ content: this.text(this.pinnedDemos.includes(id) ? '取消置顶' : '置顶') })
+        .onClick(() => this.togglePin(id));
+    }
   }
 
   @Builder
-  private entryRow(entry: CatalogEntry) {
-    Button({ type: ButtonType.Normal }) {
-      Row({ space: 10 }) {
-        Text('▦').fontSize(16).fontColor(this.color().accent).width(22);
-        Column({ space: 4 }) {
-          Text(this.text(entry.title)).fontSize(15).fontWeight(FontWeight.Medium).fontColor(this.color().text)
-            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
-          if (entry.subtitle) {
-            Text(this.text(entry.subtitle)).fontSize(11).fontColor(this.color().muted)
-              .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
-          }
-        }.layoutWeight(1).alignItems(HorizontalAlign.Start);
-        Text('›').fontSize(22).fontColor(this.color().muted);
-      }.width('100%').alignItems(VerticalAlign.Center);
-    }.width('100%').padding({ left: 14, right: 12, top: 11, bottom: 11 })
-      .backgroundColor(this.color().raised).borderRadius(9).onClick(() => this.openEntry(entry.id));
-  }
-
-  @Builder
-  private group(entry: CatalogEntry, index: number) {
-    Column({ space: 1 }) {
-      Row({ space: 5 }) {
-        Button({ type: ButtonType.Normal }) {
-          Row({ space: 9 }) {
-            Text(String(index + 1).padStart(2, '0')).fontWeight(FontWeight.Bold).fontSize(13)
-              .fontColor(this.color().accent).width(27);
-            Column({ space: 3 }) {
-              Text(this.text(entry.title)).fontSize(15).fontWeight(FontWeight.Bold).fontColor(this.color().text)
-                .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%');
-              Text(String(entry.children?.length ?? 0) + ' Demo').fontSize(11).fontColor(this.color().muted).width('100%');
-            }.layoutWeight(1).alignItems(HorizontalAlign.Start);
-            Text(this.expanded.includes(entry.id) ? '⌄' : '›').fontSize(21).fontColor(this.color().muted);
-          }.width('100%');
-        }.layoutWeight(1).height(56).padding({ left: 11, right: 8 }).backgroundColor(this.color().surface)
-          .onClick(() => this.toggleGroup(entry.id));
-        Button(this.pinned.includes(entry.id) ? '★' : '☆', { type: ButtonType.Normal })
-          .width(40).height(44).padding(0).backgroundColor(this.color().surface)
-          .fontSize(19).fontColor(this.color().accent).accessibilityText(this.text(this.pinned.includes(entry.id) ? '取消置顶' : '置顶'))
-          .onClick(() => this.togglePin(entry.id));
-      }.width('100%').padding({ right: 5 });
-      if (this.expanded.includes(entry.id)) {
-        ForEach(entry.children ?? [], (child: CatalogEntry) => this.entryRow(child), (child: CatalogEntry) => child.id);
+  private pinGroupMenu(id: string) {
+    Menu() {
+      if (id !== pinnedGroupId) {
+        MenuItem({ content: this.text(this.pinned.includes(id) ? '取消置顶' : '置顶') })
+          .onClick(() => this.toggleLegacyGroupPin(id));
       }
-    }.width('100%').backgroundColor(this.color().surface).borderRadius(13).clip(true)
-      .border({ width: 1, color: this.color().border });
+    }
+  }
+
+  @Builder
+  private entryRow(entry: CatalogEntry, catalogStyle: boolean = false) {
+    Column() {
+      Button({ type: ButtonType.Normal }) {
+        Row({ space: 12 }) {
+          Text(this.demoIcon(entry)).fontSize(22).fontColor(this.color().accent).width(24)
+            .textAlign(TextAlign.Center).accessibilityLevel('no');
+          Column({ space: 3 }) {
+            CatalogLabel({
+              text: this.text(entry.title), strategy: this.textStrategy, foreground: this.color().text
+            });
+            if (this.demoSubtitle(entry)) {
+              CatalogLabel({
+                text: this.text(this.demoSubtitle(entry)), strategy: this.textStrategy,
+                foreground: this.color().muted, labelFontSize: 12, weight: FontWeight.Regular
+              });
+            }
+          }.layoutWeight(1).alignItems(HorizontalAlign.Start);
+          Text('›').fontSize(23).fontColor(this.color().muted).opacity(0.55).accessibilityLevel('no');
+        }.width('100%').alignItems(VerticalAlign.Center);
+      }.width('100%').constraintSize({ minHeight: 55 }).padding({ left: 14, right: 15, top: 7, bottom: 7 })
+        .backgroundColor(catalogStyle ? this.color().surface : this.color().raised).borderRadius(catalogStyle ? 0 : 10)
+        .id('jobs.route.' + entry.id).accessibilityText(this.text(entry.title)).onClick(() => this.openEntry(entry.id))
+        .bindContextMenu(this.pinDemoMenu(entry.id), ResponseType.LongPress);
+      if (catalogStyle) {
+        Divider().strokeWidth(0.5).color(this.color().border).margin({ left: 55, right: 8 });
+      }
+    }.width('100%');
+  }
+
+  @Builder
+  private group(entry: CatalogEntry, rows: CatalogEntry[], searching: boolean = false) {
+    Column() {
+      Button({ type: ButtonType.Normal }) {
+        Row({ space: 8 }) {
+          Text(this.groupNumber(entry)).fontWeight(FontWeight.Medium).fontSize(13).fontColor(this.color().accent)
+            .width(22).height(22).textAlign(TextAlign.Center).borderRadius(11)
+            .border({ width: 1, color: this.color().accent }).accessibilityLevel('no');
+          Column({ space: 5 }) {
+            Text(this.text(entry.title) + '（' + String(rows.length) + '）').fontSize(16)
+              .fontWeight(FontWeight.Bold).fontColor(this.color().text).maxLines(3).width('100%');
+            Text(String(rows.length) + ' Demo · ' + this.text((searching || this.expanded.includes(entry.id))
+              ? '已展开' : '点击展开')).fontSize(12).fontColor(this.color().muted).width('100%');
+          }.layoutWeight(1).alignItems(HorizontalAlign.Start);
+          Text(searching || this.expanded.includes(entry.id) ? '⌄' : '›')
+            .fontSize(21).fontColor(this.color().muted).opacity(0.75).accessibilityLevel('no');
+        }.width('100%').alignItems(VerticalAlign.Center);
+      }.width('100%').constraintSize({ minHeight: 63 }).padding({ left: 15, right: 17, top: 10, bottom: 10 })
+        .backgroundColor(this.color().surface).accessibilityText(this.text(entry.title))
+        .id('jobs.group.' + entry.id).onClick(() => {
+          if (!searching) this.toggleGroup(entry.id);
+        }).bindContextMenu(this.pinGroupMenu(entry.id), ResponseType.LongPress);
+      if (searching || this.expanded.includes(entry.id)) {
+        Column() {
+          ForEach(rows, (child: CatalogEntry) => this.entryRow(child, true), (child: CatalogEntry) => child.id);
+        }.width('100%').padding({ top: 8, bottom: 9 });
+      }
+    }.width('100%').backgroundColor(this.color().surface).borderRadius(14).clip(true);
   }
 
   @Builder
   private homePage() {
-    Column({ space: 9 }) {
-      if (this.showClock) {
-        Row() {
-          Text(this.clock).fontSize(14).fontWeight(FontWeight.Medium).fontColor(this.color().muted);
-          Text(this.text('世界时钟')).fontSize(13).fontColor(this.color().accent);
-        }.width('100%').justifyContent(FlexAlign.SpaceBetween).padding({ left: 17, right: 17 })
-          .onClick(() => { this.drawer = true; this.world = true; });
+    List({ space: 16, scroller: this.homeScroller }) {
+      if (this.pinnedDemos.length > 0) {
+        ListItem() { this.group({ id: pinnedGroupId, title: '置顶' }, this.pinnedEntries()); }
       }
-      List({ space: 9, scroller: this.homeScroller }) {
-        ForEach(this.sortedGroups(), (entry: CatalogEntry, index: number) => {
-          ListItem() { this.group(entry, index); }
-        }, (entry: CatalogEntry) => entry.id);
-      }.width('100%').layoutWeight(1).padding({ left: 14, right: 14, bottom: 15 });
-    }.width('100%').layoutWeight(1);
+      ForEach(this.visibleGroups(), (entry: CatalogEntry) => {
+        ListItem() { this.group(entry, this.groupRows(entry)); }
+      }, (entry: CatalogEntry) => entry.id);
+    }.width('100%').layoutWeight(1).padding({ left: 25, right: 25, top: 8, bottom: 15 })
+      .id('jobs.root.list').onAppear(() => {
+        if (this.pendingHomeRestore) {
+          setTimeout(() => {
+            if (this.mode() !== home || this.activeTab !== home) return;
+            this.homeScroller.scrollTo({ xOffset: 0, yOffset: this.homeOffset });
+            this.pendingHomeRestore = false;
+          }, 40);
+        }
+      });
   }
 
   @Builder
   private searchPage() {
-    Column({ space: 10 }) {
-      TextInput({ text: this.query, placeholder: this.text('搜索功能、Demo 或类名') })
-        .height(45).width('100%').backgroundColor(this.color().surface).fontColor(this.color().text)
-        .placeholderColor(this.color().muted).enterKeyType(EnterKeyType.Search)
-        .onChange(value => { this.query = value; }).onSubmit(() => this.rememberSearch());
-      List({ space: 6 }) {
+    Column({ space: 12 }) {
+      Row({ space: 8 }) {
+        TextInput({ text: this.query, placeholder: this.text('输入关键词搜索 Demo') })
+          .height(44).layoutWeight(1).backgroundColor(this.color().surface).fontColor(this.color().text)
+          .placeholderColor(this.color().muted).enterKeyType(EnterKeyType.Search).id('jobs.search.input')
+          .border({ width: 1, color: this.color().border }).defaultFocus(true)
+          .onChange(value => { this.query = value; }).onSubmit(() => this.rememberSearch());
+        Button(this.text('取消'), { type: ButtonType.Normal })
+          .height(44).padding({ left: 5, right: 5 }).fontSize(16).fontColor(this.color().text)
+          .backgroundColor(Color.Transparent).id('jobs.search.cancel').onClick(() => this.goBack());
+      }.width('100%').padding({ left: 16, right: 16, top: 10 });
+      List({ space: 12, scroller: this.searchScroller }) {
         if (this.query.trim()) {
-          ForEach(this.store?.search(this.query, this.language()) ?? [], (entry: CatalogEntry) => {
-            ListItem() { this.entryRow(entry); }
-          }, (entry: CatalogEntry) => entry.id);
-          if (!(this.store?.search(this.query, this.language()).length)) {
-            ListItem() { Text(this.text('暂无数据')).padding(14).fontColor(this.color().muted); }
+          ForEach(this.visibleGroups(this.query), (entry: CatalogEntry) => {
+            ListItem() { this.group(entry, entry.children ?? [], true); }
+          }, (entry: CatalogEntry) => entry.id + ':' + this.query);
+          if (!this.visibleGroups(this.query).length) {
+            ListItem() {
+              Text(this.text('没有匹配的 Demo')).width('100%').textAlign(TextAlign.Center)
+                .padding(24).fontColor(this.color().muted);
+            }
           }
         } else {
           ListItem() {
             Row() {
               Text(this.text('搜索历史')).fontColor(this.color().text).fontWeight(FontWeight.Bold).layoutWeight(1);
               if (this.history.length > 0) {
-                Button(this.text('清空'), { type: ButtonType.Normal }).height(42).backgroundColor(this.color().surface)
-                  .fontColor(this.color().accent).onClick(() => {
-                    this.history = [];
-                    this.preferences?.saveList('history', []);
-                  });
+                Button(this.text('清空'), { type: ButtonType.Normal }).height(44).backgroundColor(Color.Transparent)
+                  .fontColor(this.color().accent).onClick(() => this.confirmHistoryClear());
               }
             }.width('100%');
           }
+          if (!this.history.length) {
+            ListItem() {
+              Text(this.text('输入关键词，查找 Demo。')).width('100%').textAlign(TextAlign.Center)
+                .padding(24).fontColor(this.color().muted);
+            }
+          }
           ForEach(this.history, (term: string) => {
-            ListItem() { this.choice(term, false, () => { this.query = term; }); }
+            ListItem() {
+              SettingsRow({
+                label: term,
+                accessory: '›', palette: this.color(),
+                onSelect: () => { this.query = term; }
+              });
+            }
           }, (term: string) => term);
         }
-      }.width('100%').layoutWeight(1);
-    }.width('100%').layoutWeight(1).padding({ left: 14, right: 14, bottom: 12 });
+      }.width('100%').layoutWeight(1).padding({ left: 20, right: 20 });
+    }.width('100%').layoutWeight(1).padding({ bottom: 12 });
+  }
+
+  private currentLanguageLabel(): string {
+    return languageOptions.find(option => option.id === this.language())?.name ?? this.languageLabel();
+  }
+
+  private toggleSection(id: string): void {
+    this.settingsSections = this.settingsSections.includes(id)
+      ? this.settingsSections.filter(item => item !== id) : [...this.settingsSections, id];
+  }
+
+  private toggleReturnEdge(): void {
+    this.homeAtEnd = !this.homeAtEnd;
+    this.homeScroller.scrollEdge(this.homeAtEnd ? Edge.Bottom : Edge.Top);
+  }
+
+  private updateClockPosition(offsetX: number, offsetY: number): void {
+    this.clockX = Math.max(56, Math.min(this.screenWidth - 56, this.clockStartX + offsetX));
+    this.clockY = Math.max(32, Math.min(this.screenHeight - 32, this.clockStartY + offsetY));
+  }
+
+  private finishClockMove(): void {
+    this.clockX = this.clockX < this.screenWidth / 2 ? 56 : this.screenWidth - 56;
   }
 
   @Builder
-  private toggle(label: string, value: boolean, action: (value: boolean) => void) {
+  private separator() {
+    Divider().strokeWidth(0.5).color(this.color().border).opacity(0.5).margin({ left: 19, right: 6 });
+  }
+
+  @Builder
+  private settingSwitch(label: string, value: boolean, action: (value: boolean) => void) {
     Row() {
-      Text(this.text(label)).fontSize(15).fontColor(this.color().text).layoutWeight(1);
-      Toggle({ type: ToggleType.Switch, isOn: value }).selectedColor(this.color().accent).onChange(action)
+      Text(this.text(label)).fontSize(15).fontWeight(FontWeight.Medium).fontColor(this.color().text).layoutWeight(1);
+      Toggle({ type: ToggleType.Switch, isOn: value }).selectedColor('#34C759').onChange(action)
         .accessibilityText(this.text(label));
-    }.width('100%').height(55).padding({ left: 14, right: 14 }).backgroundColor(this.color().raised).borderRadius(8);
+    }.width('100%').constraintSize({ minHeight: 51 }).padding({ left: 19, right: 19 })
+      .backgroundColor(this.color().raised);
   }
 
   @Builder
   private settingsPage() {
     Scroll() {
-      Column({ space: 8 }) {
-        Row({ space: 12 }) {
-          Image($rawfile('jobs_logo.png')).width(52).height(52).borderRadius(13).alt('Jobs');
-          Column({ space: 7 }) {
-            Text(this.text('功能实验室')).fontColor(this.color().text).fontWeight(FontWeight.Bold).fontSize(19);
-            Text('HarmonyOS · 1.0.0').fontColor(this.color().muted).fontSize(13);
-          }.alignItems(HorizontalAlign.Start);
-        }.width('100%').padding(14).backgroundColor(this.color().surface).borderRadius(13);
-        this.choice(this.text('主题切换') + ' · ' + this.themeLabel(this.theme), false, () => this.setTheme(nextTheme(this.theme)));
-        this.choice(this.text('语言') + ' · ' + this.languageLabel(), false, () => {
-          this.menu = this.menu === 'settingsLanguage' ? '' : 'settingsLanguage';
-        });
-        if (this.menu === 'settingsLanguage') {
-          ForEach(languageOptions, (option: LanguageOption) => {
-            this.choice(option.flag + ' ' + (option.id === 'system' ? this.text(option.name) : option.name),
-              this.locale === option.id, () => this.setLanguage(option.id));
-          }, (option: LanguageOption) => option.id);
+      Column({ space: 17 }) {
+        Column() {
+          SettingsRow({
+            label: this.text(this.showSplash ? '下次开屏：开' : '下次开屏：关'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.showSplash = !this.showSplash;
+              this.preferences?.save('splash', this.showSplash);
+            }
+          });
+          this.separator();
+          SettingsRow({
+            label: this.text(this.returnToTop ? '返回：回顶部并刷新' : '返回：保持原样'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.returnToTop = !this.returnToTop;
+              this.preferences?.save('top', this.returnToTop);
+            }
+          });
+          this.separator();
+          SettingsRow({
+            label: this.text(this.showClock ? '悬浮时间：开' : '悬浮时间：关'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.showClock = !this.showClock;
+              this.preferences?.save('clock', this.showClock);
+            }
+          });
+          this.separator();
+          SettingsRow({
+            label: this.formatted('主题切换：%@', this.themeLabel(this.theme)),
+            accessory: '', palette: this.color(),
+            onSelect: () => this.setTheme(nextTheme(this.theme))
+          });
+          this.separator();
+          SettingsRow({
+            label: this.text(this.drawerFollowsContent ? '侧滑菜单：内容跟随' : '侧滑菜单：内容固定'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.drawerFollowsContent = !this.drawerFollowsContent;
+              this.preferences?.save('drawerFollowsContent', this.drawerFollowsContent);
+            }
+          });
+          this.separator();
+          SettingsRow({
+            label: this.text(this.tabBarEntry ? '启动入口：TabBar' : '启动入口：Demo 列表'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.tabBarEntry = !this.tabBarEntry;
+              this.preferences?.save('tabBarEntry', this.tabBarEntry);
+            }
+          });
+          this.separator();
+          SettingsRow({
+            label: this.text(this.releaseTips ? '销毁提示：开' : '销毁提示：关'),
+            accessory: '›', palette: this.color(),
+            onSelect: () => {
+              this.releaseTips = !this.releaseTips;
+              this.preferences?.save('releaseTips', this.releaseTips);
+            }
+          });
+          this.separator();
+          this.settingSwitch('返回首页时收缩分组', this.collapseOnReturn, value => {
+            this.collapseOnReturn = value;
+            this.preferences?.save('collapse', value);
+          });
+        }.width('100%').borderRadius(24).clip(true).backgroundColor(this.color().raised);
+
+        Column() {
+          SettingsRow({
+            label: this.formatted('开屏内容：%@', this.text('本地图片')),
+            accessory: this.text(this.settingsSections.includes('splash') ? '收起' : '展开'), palette: this.color(),
+            onSelect: () => this.toggleSection('splash')
+          });
+          if (this.settingsSections.includes('splash')) {
+            this.separator();
+            SettingsRow({
+              label: this.text('本地图片'),
+              accessory: '✓', palette: this.color(),
+              onSelect: () => this.toggleSection('splash')
+            });
+          }
+        }.width('100%').borderRadius(24).clip(true).backgroundColor(this.color().raised);
+
+        Column() {
+          SettingsRow({
+            label: this.formatted('应用语言：%@', this.currentLanguageLabel()),
+            accessory: this.text(this.settingsSections.includes('language') ? '收起' : '展开'), palette: this.color(),
+            onSelect: () => this.toggleSection('language')
+          });
+          if (this.settingsSections.includes('language')) {
+            ForEach(languageOptions, (option: LanguageOption) => {
+              this.separator();
+              SettingsRow({
+                label: option.flag + ' ' + (option.id === 'system' ? this.text(option.name) : option.name),
+                accessory: option.id === this.locale ? '✓' : '', palette: this.color(),
+                onSelect: () => {
+                    this.setLanguage(option.id);
+                    this.toggleSection('language');
+                  }
+              });
+            }, (option: LanguageOption) => option.id);
+          }
+        }.width('100%').borderRadius(24).clip(true).backgroundColor(this.color().raised);
+
+        Column() {
+          SettingsRow({
+            label: this.formatted('列表主/副标题：%@', this.text(this.textStrategy)),
+            accessory: this.text(this.settingsSections.includes('text') ? '收起' : '展开'), palette: this.color(),
+            onSelect: () => this.toggleSection('text')
+          });
+          if (this.settingsSections.includes('text')) {
+            ForEach(textStrategies, (strategy: string) => {
+              this.separator();
+              SettingsRow({
+                label: this.text(strategy),
+                accessory: strategy === this.textStrategy ? '✓' : '', palette: this.color(),
+                onSelect: () => {
+                  this.textStrategy = strategy;
+                  this.preferences?.save('textStrategy', strategy);
+                  this.toggleSection('text');
+                }
+              });
+            }, (strategy: string) => strategy);
+          }
+        }.width('100%').borderRadius(24).clip(true).backgroundColor(this.color().raised);
+      }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 16, right: 16, top: 17, bottom: 18 });
+    }.width('100%').layoutWeight(1).align(Alignment.Top).backgroundColor(this.color().surface);
+  }
+
+  @Builder
+  private worldClockPage() {
+    Column() {
+      this.settingSwitch(this.clock12Hour ? '12小时制' : '24小时制', this.clock12Hour, value => {
+        this.clock12Hour = value;
+        this.preferences?.save('clock12Hour', value);
+        this.updateClock();
+      });
+      Scroll() {
+        Column({ space: 8 }) {
+          Column({ space: 6 }) {
+            Text(this.text('当前时区')).fontSize(17).fontWeight(FontWeight.Bold).fontColor(this.color().text);
+            Text(this.clock).fontSize(36).fontWeight(FontWeight.Bold).fontColor(this.color().text);
+            Text(new Date().toLocaleDateString()).fontSize(15).fontColor(this.color().muted);
+          }.alignItems(HorizontalAlign.Start).width('100%').padding(20)
+            .borderRadius(16).backgroundColor(this.color().surface);
+          Text(this.text('世界时区')).fontSize(14).fontColor(this.color().muted).padding({ top: 8 });
+          ForEach(worldTimeZones, (zone: WorldTimeZone) => {
+            Row({ space: 8 }) {
+              Column({ space: 4 }) {
+                Text(this.text(zone.name)).fontSize(17).fontColor(this.color().text);
+                Text(zone.abbreviation).fontSize(12).fontColor(this.color().muted);
+              }.layoutWeight(1).alignItems(HorizontalAlign.Start);
+              Text(this.clockValue(zone.zone)).fontSize(21).fontColor(this.color().text);
+            }.width('100%').padding({ top: 12, bottom: 12 });
+            this.separator();
+          }, (zone: WorldTimeZone) => zone.zone);
+        }.width('100%').alignItems(HorizontalAlign.Start).padding(16);
+      }.width('100%').layoutWeight(1);
+    }.width('100%').layoutWeight(1).id('jobs.worldClock');
+  }
+
+  @Builder
+  private recentPage() {
+    List({ space: 8 }) {
+      if (!this.recent.length) {
+        ListItem() {
+          Text(this.text('暂无数据')).width('100%').textAlign(TextAlign.Center).padding(22).fontColor(this.color().muted);
         }
-        this.toggle('显示悬浮时钟', this.showClock, value => { this.showClock = value; this.preferences?.save('clock', value); });
-        this.toggle('启动时显示开屏', this.showSplash, value => { this.showSplash = value; this.preferences?.save('splash', value); });
-        this.toggle('返回时收起分组', this.collapseOnReturn, value => { this.collapseOnReturn = value; this.preferences?.save('collapse', value); });
-        this.toggle('返回时回到顶部', this.returnToTop, value => { this.returnToTop = value; this.preferences?.save('top', value); });
-        Text(this.text('安装时间') + ' · ' + this.startDate).fontSize(12).fontColor(this.color().muted).padding(10);
-      }.width('100%').alignItems(HorizontalAlign.Start).padding(14);
-    }.width('100%').layoutWeight(1);
+      }
+      ForEach(this.recent, (id: string) => {
+        if (this.store?.find(id)) {
+          ListItem() { this.entryRow(this.store?.find(id) as CatalogEntry); }
+        }
+      }, (id: string) => id);
+    }.width('100%').layoutWeight(1).padding(16).id('jobs.recent');
+  }
+
+  @Builder
+  private userInfoPage() {
+    Column({ space: 10 }) {
+      Text('HarmonyOS').width('100%').fontSize(20).fontWeight(FontWeight.Bold).fontColor(this.color().text);
+      Text(deviceInfo.manufacture + ' · ' + deviceInfo.productModel).width('100%').fontColor(this.color().text);
+      Text(deviceInfo.osFullName).width('100%').fontColor(this.color().muted);
+      SettingsRow({
+        label: this.text('复制设备信息'),
+        accessory: '›', palette: this.color(),
+        onSelect: () => this.copyDevice()
+      });
+      if (this.status) Text(this.status).width('100%').fontSize(13).fontColor(this.color().muted);
+    }.width('100%').layoutWeight(1).padding(16).id('jobs.userInfo');
   }
 
   @Builder
@@ -451,32 +902,151 @@ struct Index {
   }
 
   @Builder
+  private drawerRows() {
+    SettingsRow({
+      label: '♙    ' + this.text('用户信息'),
+      accessory: '›', palette: this.color(),
+      onSelect: () => this.goto(userInfo)
+    });
+    SettingsRow({
+      label: '⚠    ' + this.text('崩溃日志'),
+      accessory: '›', palette: this.color(),
+      onSelect: () => this.goto(crashLog)
+    });
+    SettingsRow({
+      label: '◷    ' + this.text('最近使用'),
+      accessory: '›', palette: this.color(),
+      onSelect: () => this.goto(recentDemos)
+    });
+    SettingsRow({
+      label: '⚙    ' + this.text('设置'),
+      accessory: '›', palette: this.color(),
+      onSelect: () => this.goto(settings)
+    });
+    SettingsRow({
+      label: 'ⓘ    ' + this.text('关于'),
+      accessory: '›', palette: this.color(),
+      onSelect: () => {
+        this.toggleDrawer(false);
+        this.toast(this.text('关于'));
+      }
+    });
+  }
+
+  @Builder
   private drawerPanel() {
-    Stack({ alignContent: Alignment.End }) {
-      Row().width('100%').height('100%').backgroundColor(this.color().overlay).onClick(() => { this.drawer = false; });
+    Stack({ alignContent: Alignment.Start }) {
+      Row().width('100%').height('100%').backgroundColor(this.color().overlay)
+        .onClick(() => this.toggleDrawer(false));
       Scroll() {
-        Column({ space: 9 }) {
-          Row({ space: 9 }) {
-            Image($rawfile('jobs_logo.png')).width(42).height(42).borderRadius(9).alt('Jobs');
-            Text(this.text('功能实验室')).fontSize(19).fontWeight(FontWeight.Bold).fontColor(this.color().text).layoutWeight(1);
-            Button('×', { type: ButtonType.Normal }).width(42).height(44).padding(0).fontSize(24)
-              .fontColor(this.color().accent).backgroundColor(this.color().surface).onClick(() => { this.drawer = false; });
-          }.width('100%');
-          this.choice(this.text('设置'), false, () => this.goto(settings));
-          this.choice(this.text('搜索'), false, () => this.goto(search));
-          this.choice(this.text('复制设备信息'), false, () => this.copyDevice());
-          if (this.status) Text(this.status).fontSize(12).fontColor(this.color().muted);
-          this.choice(this.text('世界时钟') + ' · ' + this.clock, this.world, () => { this.world = !this.world; });
-          if (this.world) {
-            Text(new Date().toUTCString()).fontSize(13).fontColor(this.color().muted).padding({ left: 13 });
-          }
-          Text(this.text('最近访问')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(this.color().text).padding({ top: 8 });
-          ForEach(this.recent, (id: string) => {
-            this.choice(this.text(this.store?.find(id)?.title ?? id), false, () => this.openEntry(id));
-          }, (id: string) => id);
-        }.width('100%').alignItems(HorizontalAlign.Start).padding(15);
-      }.height('100%').width('86%').constraintSize({ maxWidth: 390 }).backgroundColor(this.color().raised);
+        Column() {
+          Image($rawfile('jobs_logo.png')).width(52).height(52).borderRadius(12).alt('Jobs')
+            .margin({ top: 68, bottom: 8 });
+          Text(this.startDate).fontSize(12).fontColor(this.color().muted)
+            .textAlign(TextAlign.Center).width('100%').padding({ left: 8, right: 8 })
+            .margin({ bottom: 21 }).id('jobs.drawer.installationDate');
+          this.drawerRows();
+        }.width('100%');
+      }.height('100%').width('50%').align(Alignment.Top).backgroundColor(this.color().raised).id('jobs.drawer')
+        .transition(TransitionEffect.translate({ x: '-100%' }))
+        .parallelGesture(PanGesture({ direction: PanDirection.Horizontal, distance: 24 }).onActionEnd(event => {
+          if (event.offsetX < -28) this.toggleDrawer(false);
+        }));
     }.width('100%').height('100%');
+  }
+
+  @Builder
+  private functionMenu() {
+    Stack({ alignContent: Alignment.TopEnd }) {
+      Row().width('100%').height('100%').onClick(() => { this.menu = ''; });
+      Column() {
+        SettingsRow({
+          label: this.text('搜索'),
+          accessory: '', palette: this.color(),
+          onSelect: () => this.goto(search)
+        });
+        this.separator();
+        SettingsRow({
+          label: this.text(this.expanded.length ? '全部收缩' : '全部展开'),
+          accessory: '', palette: this.color(),
+          onSelect: () => this.toggleAllGroups()
+        });
+        this.separator();
+        SettingsRow({
+          label: this.text('设置'),
+          accessory: '', palette: this.color(),
+          onSelect: () => this.goto(settings)
+        });
+      }.width(171).borderRadius(14).clip(true).shadow({ radius: 14, color: '#26000000', offsetY: 4 })
+        .border({ width: 1, color: this.color().border }).margin({ right: 14, top: 49 })
+        .backgroundColor(this.color().raised).id('jobs.root.functionMenu');
+    }.width('100%').height('100%');
+  }
+
+  @Builder
+  private floatingControls() {
+    if (this.showClock) {
+      Button({ type: ButtonType.Normal }) {
+        Column({ space: 2 }) {
+          Text(this.text('当前时间')).fontSize(15).fontColor(Color.White).maxLines(1);
+          Text(this.clock).fontSize(16).fontWeight(FontWeight.Bold).fontColor(Color.White).maxLines(1);
+        }.width('100%');
+      }.width(112).height(62).padding({ left: 5, right: 5 }).backgroundColor('#1565C0').borderRadius(10)
+        .position({ x: this.clockX - 56 + this.drawerContentOffset(), y: this.clockY - 31 }).id('jobs.root.time')
+        .accessibilityText(this.text('世界时钟')).onClick(() => this.goto(worldClock))
+        .gesture(GestureGroup(GestureMode.Sequence,
+          LongPressGesture({ duration: 450 }).onAction(() => {
+            this.clockStartX = this.clockX;
+            this.clockStartY = this.clockY;
+          }),
+          PanGesture().onActionUpdate(event => this.updateClockPosition(event.offsetX, event.offsetY))
+            .onActionEnd(() => this.finishClockMove())
+        ));
+    }
+    Button(this.text('按'), { type: ButtonType.Normal }).width(49).height(49).padding(0)
+      .fontColor(Color.White).fontSize(15).backgroundColor('#C52BCF').borderRadius(25)
+      .border({ width: this.fusePressed ? 3 : 0, color: Color.White, radius: 25 })
+      .position({ x: 15 + this.drawerContentOffset(), y: this.screenHeight - (this.tabBarEntry ? 100 : 78) })
+      .id('jobs.root.fuse')
+      .accessibilityText(this.text('切换列表顶部与底部')).onClick(() => this.toggleReturnEdge())
+      .gesture(LongPressGesture({ duration: 800 }).onAction(() => { this.fusePressed = true; })
+        .onActionEnd(() => { this.fusePressed = false; }).onActionCancel(() => { this.fusePressed = false; }));
+    Button(String(this.spinCount), { type: ButtonType.Normal }).width(49).height(49).padding(0)
+      .fontColor(Color.White).fontSize(19).backgroundColor('#FF8B22').borderRadius(25)
+      .rotate({ angle: (this.spinCount % 18) * 20 })
+      .position({ x: this.screenWidth - 61 + this.drawerContentOffset(),
+        y: this.screenHeight - (this.tabBarEntry ? 100 : 78) })
+      .id('jobs.root.spin').accessibilityText(this.text(this.spinPlaying ? '暂停旋转计时' : '继续旋转计时'))
+      .onClick(() => { this.spinPlaying = !this.spinPlaying; })
+      .gesture(LongPressGesture({ duration: 800 }).onAction(() => this.toast(this.text('长按了悬浮按钮'))));
+  }
+
+  private drawerContentOffset(): number {
+    return this.drawer && this.drawerFollowsContent ? this.screenWidth / 2 : 0;
+  }
+
+  @Builder
+  private tab(title: string, icon: string, id: string) {
+    Button({ type: ButtonType.Normal }) {
+      Column({ space: 3 }) {
+        Text(icon).fontSize(18).fontColor(this.activeTab === id ? this.color().accent : this.color().muted);
+        Text(this.text(title)).fontSize(11).fontColor(this.activeTab === id ? this.color().accent : this.color().muted);
+      }.width('100%');
+    }.layoutWeight(1).height(52).padding(0).backgroundColor(this.color().raised)
+      .accessibilityText(this.text(title)).onClick(() => {
+        if (this.activeTab === home) this.homeOffset = this.homeScroller.currentOffset().yOffset;
+        this.activeTab = id;
+        this.pendingHomeRestore = id === home;
+      });
+  }
+
+  @Builder
+  private tabBar() {
+    Row() {
+      this.tab('Demo', '☷', home);
+      this.tab('消息', '✉', messageDemoId);
+      this.tab('我的', '♙', userInfo);
+    }.width('100%').backgroundColor(this.color().raised).id('jobs.root.tabs');
   }
 
   @Builder
@@ -489,14 +1059,19 @@ struct Index {
   }
 
   build() {
-    Stack() {
+    Stack({ alignContent: Alignment.TopStart }) {
       Column() {
-        this.header();
-        if (this.mode() === home && this.menu) this.selector();
-        if (this.mode() === home) this.homePage();
+        if (this.mode() !== search) this.header();
+        if (this.mode() === home && this.activeTab === home) this.homePage();
         else if (this.mode() === search) this.searchPage();
         else if (this.mode() === settings) this.settingsPage();
-        else if (this.mode() === ordinaryMessages) {
+        else if (this.mode() === worldClock) this.worldClockPage();
+        else if (this.mode() === recentDemos) this.recentPage();
+        else if (this.mode() === userInfo) this.userInfoPage();
+        else if (this.mode() === crashLog) {
+          Text(this.text('暂无崩溃日志')).layoutWeight(1).width('100%').textAlign(TextAlign.Center)
+            .fontColor(this.color().muted).id('jobs.crashLog.empty');
+        } else if (this.mode() === ordinaryMessages) {
           MessageLab({
             ordinary: true, palette: this.color(), localize: (label: string) => this.text(label),
             openDetail: (item: JobsMessageItem) => {
@@ -509,10 +1084,34 @@ struct Index {
             Text(this.selectedMessage.time).fontSize(14).fontColor(this.color().muted);
             Text(this.selectedMessage.subtitle).fontSize(16).fontColor(this.color().text);
           }.width('100%').alignItems(HorizontalAlign.Start).padding(16);
+        } else if (this.mode() === home && this.activeTab === messageDemoId) {
+          Column() {
+            MessageLab({
+              palette: this.color(), localize: (label: string) => this.text(label),
+              openOrdinary: () => this.goto(ordinaryMessages)
+            });
+          }.width('100%').layoutWeight(1);
+        } else if (this.mode() === home && this.activeTab === userInfo) {
+          Column() { this.drawerRows(); }.width('100%').layoutWeight(1);
         } else this.detailPage();
-      }.width('100%').height('100%').backgroundColor(this.color().background);
+        if (this.mode() === home && this.tabBarEntry) this.tabBar();
+      }.width('100%').height('100%').backgroundColor(this.color().background)
+        .translate({ x: this.drawerContentOffset() });
+      if (this.mode() === home && this.activeTab === home) this.floatingControls();
+      if (this.mode() === home && this.menu === 'function') this.functionMenu();
       if (this.drawer) this.drawerPanel();
       if (this.splash) this.splashPage();
-    }.width('100%').height('100%').backgroundColor(this.color().background);
+    }.width('100%').height('100%').backgroundColor(this.color().background).clip(true)
+      .onAreaChange((_previous: Area, current: Area) => {
+        this.screenWidth = Number(current.width);
+        this.screenHeight = Number(current.height);
+        this.clockX = Math.min(this.screenWidth - 56, this.clockX);
+        this.clockY = Math.min(this.screenHeight - 32, this.clockY);
+      })
+      .parallelGesture(PanGesture({ direction: PanDirection.Horizontal, distance: 24 }).onActionEnd(event => {
+        if (this.mode() !== home || this.activeTab !== home || this.drawer || this.menu || this.splash) return;
+        const finger = event.fingerList[0];
+        if (finger && finger.localX - event.offsetX <= 24 && event.offsetX > 45) this.toggleDrawer(true);
+      }));
   }
 }

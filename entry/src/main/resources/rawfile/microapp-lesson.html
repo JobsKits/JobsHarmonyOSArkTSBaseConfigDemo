@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+  <title>Jobs 教学微应用</title>
+  <style>
+    :root { color-scheme: light; --surface: #f2f2f7; --text: #15151a; --field: #fff; --secondary: #45454e; }
+    html[data-theme="dark"] { color-scheme: dark; --surface: #1c1c1e; --text: #f4f4f7; --field: #2c2c2e; --secondary: #c8c8d0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: var(--surface); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+    h2 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 8px 0; color: var(--secondary); }
+    form { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    input, button { min-height: 44px; max-width: 100%; padding: 10px; border: 1px solid #888; border-radius: 8px; color: var(--text); background: var(--field); font: inherit; }
+    input { flex: 1 1 9rem; min-width: 0; }
+    #result { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h2>教学微应用 · v2</h2>
+  <p>网页渲染 UI，ArkTS 提供白名单能力。</p>
+  <form id="draft-form">
+    <input id="draft" maxlength="140" value="来自微应用的草稿" aria-label="微应用草稿">
+    <button type="submit">保存草稿</button>
+  </form>
+  <p id="result" role="status">等待宿主调用</p>
+  <script>
+    window.receiveNative = reply => {
+      document.getElementById('result').textContent = reply.message;
+    };
+    window.callHost = (action, value) => {
+      try {
+        window.receiveNative(JSON.parse(window.jobsLab.postMessage(action, value)));
+      } catch {
+        window.receiveNative({ message: '无法连接 ArkTS 宿主。' });
+      }
+    };
+    document.getElementById('draft-form').addEventListener('submit', event => {
+      event.preventDefault();
+      window.callHost('saveDraft', document.getElementById('draft').value);
+    });
+  </script>
+</body>
+</html>

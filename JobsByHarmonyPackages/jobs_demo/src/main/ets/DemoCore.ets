@@ -215,6 +215,7 @@ const networkIds: string[] = [
 ];
 
 export function implementedKind(id: string): string {
+  if (id === 'JobsMicroApplicationDemoVC') return 'microapp';
   if (networkIds.includes(id)) return 'network';
   if (taskIds.includes(id)) return 'tasks';
   if (timerIds.includes(id)) return 'timer';

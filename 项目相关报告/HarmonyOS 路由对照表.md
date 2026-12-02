@@ -12,181 +12,183 @@
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 50 | 0 | 6 | 112 | 168 |
+| 52 | 0 | 6 | 110 | 168 |
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../JobsByHarmonyPackages/jobs_demo/src/main/ets/DemoCore.ets)
 
+2026-12-02 逐条核对 168 个路由 ID。Swift 调试入口截图用于核对目标控制器。猿题库的九种 HTTP 方法已从正式列表逐条进入，核对标题与操作按钮。鸿蒙实屏状态来自模拟器到达页面、读取页面结构和截图，具体操作验收单独注明。
+
 ## 二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-| 分组 | Swift UIKit 入口 | 控制器 ID | 状态 | 本工程 | Swift |
-| --- | --- | --- | --- | --- | --- |
-| 微应用与容器技术学习 | 微应用 / 微程序：JS 与 Native 白名单桥接 | `JobsMicroApplicationDemoVC` | 待移植 | — | — |
-| 微应用与容器技术学习 | 应用多开：宿主内独立账号会话 | `JobsMultiSessionDemoVC` | 待移植 | — | — |
-| 微应用与容器技术学习 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 待移植 | — | — |
-| 微应用与容器技术学习 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 待移植 | — | — |
-| 微应用与容器技术学习 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 待移植 | — | — |
-| 数据库 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 数据库 | FMDB示例 | `FMDBDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 数据库 | Realm示例 | `JobsRealmDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 数据库 | WCDB 示例 | `WCDBDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 数据库 | ObjectBox | `ObjectBoxDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 系统能力与硬件通信 | 应用间跳转 | `JobsAppJumpDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | Rust OCR 离线识别 | `JobsRustOCRDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | ARKit · 空间实验室 | `JobsARKitDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | Core Text 排版实验 | `CoreTextLearningDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 设备越狱风险检测与业务门禁 | `JobsDeviceGuardDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 本地录音与音频管理 | `JobsAudioRecorderDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 语音消息与倍速播放 | `JobsVoicePlaybackDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 📶 JobsBluetooth 全能力 Demo | `JobsBluetoothDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 🧭 CoreMotion DSL Demo | `JobsCoreMotionDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 🪟 SceneDelegate 多场景与窗口会话 | `JobsSceneDelegateDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 📳 动作切换 App 图标 | `JobsMotionAppIconDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 📸 截屏后 Tips 提示 | `JobsScreenshotTipsDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 🙈 禁止截屏：敏感内容保护 | `JobsScreenshotProtectionDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 📱 全局横竖屏切换 | `JobsLandscapeSwitchDemoVC` | 待移植 | — | — |
-| 系统能力与硬件通信 | 📋 系统剪贴板及粘贴提示 | `JobsClipboardCueDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 系统能力与硬件通信 | 📱 iOS Widget | `JobsWidgetDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | 🐯 节流防抖 | `JobsWorkerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 🧠 任务中枢@TaskCenter | `TaskCenterComponentDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | ⏰ JobsSwiftTimer | `TimerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 🛠️ Jobs时间管理大师 | `JobsTimerMgrDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 🎲 时时彩@单页面管理多个Timer | `JobsMultiTimerTableDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 动态时钟图标｜顺/逆时针 | `JobsImageRotationDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | 🏷️ 动效数字按钮 | `AnimatedButtonNumberDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 🐎 跑马灯 / 🛞 轮播图 | `JobsMarqueeDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | 下拉头像为轮播图 | `JobsAvatarHistoryDemoVC` | 已接入 | [页面](../entry/src/main/ets/ui/ProfileInteractionsLab.ets) | 下拉展开、混合轮播、原生相册／拍照入口 |
-| JobsSwiftTimer系列衍生产品 | 💥 倒计时按钮 | `JobsCountdownDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 时钟 | `ClockDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 🎲 抽奖轮盘@仿系统减速曲线 | `LuckyWheelDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | 🧧 红包雨 | `RedPacketRainDemoVC` | 待移植 | — | — |
-| JobsSwiftTimer系列衍生产品 | 💣 任意UIView.layer@导火索倒计时效果 | `JobsCountdownLayerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 系统进度条 | `JobsSysProgressDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| JobsSwiftTimer系列衍生产品 | 自定义进度条（进度值+前进方向） | `JobsProgressDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| Label | 🏷️ 动效数字标签 | `AnimationEffectLabelDemoVC` | 待移植 | — | — |
-| Label | 🏷️ UILabel+Scrolling｜四种定尺寸文字策略 | `UILabelScrollingDemoVC` | 待移植 | — | — |
-| Label | 🏷️ UILabel / UIButton.titleLabel 表现列表 | `JobsLabelBehaviorDemoVC` | 待移植 | — | — |
-| Label | 🏷️ 可交互自定义 Label | `JobsInteractiveLabelDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| Label | • 带小圆点文本及对齐 | `JobsBulletTextDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| Label | 🔄 UILabel 文字旋转 | `JobsLabelRotationDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 阿里巴巴矢量图标库 | JobsIconfont｜图片、图标字体与文字字体 | `JobsIconfontDemoListVC` | 子目录 | 同主导航 | — |
-| 阿里巴巴矢量图标库 | ↳ 远程图片与错误兜底 | `JobsIconfontDemoListVC.remoteImage` | 待移植 | — | — |
-| 阿里巴巴矢量图标库 | ↳ 列表复用与防串图 | `JobsIconfontDemoListVC.reuse` | 待移植 | — | — |
-| 阿里巴巴矢量图标库 | ↳ 缓存命中、清理与重载 | `JobsIconfontDemoListVC.cache` | 待移植 | — | — |
-| 阿里巴巴矢量图标库 | ↳ Icon Font / Unicode / UIImage | `JobsIconfontDemoListVC.iconFont` | 待移植 | — | — |
-| 阿里巴巴矢量图标库 | ↳ 阿里妈妈文字字体 | `JobsIconfontDemoListVC.textFont` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🔽 下拉三角小菜单 | `FSPopoverDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| Pods集成@其他外源框架使用示例 | 🏞️ 利用第三方进行图片加载 | `PicLoadDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🍚 选择器 | `BRPickerDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🌛 朋友圈@GKPhotoBrowserByUIKit | `GKPhotoBrowserByUIKitDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🌛 朋友圈@GKPhotoBrowserByTexture | `GKPhotoBrowserByTextureSwiftSupportDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 📖 Texture | `ComponentKitLikeKitchenSinkVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 📅 日历 | `LunarDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 📊 Excel | `XLSXDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🪵 PDF | `PDFDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 😝 PromiseKit | `PromiseKitDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🧒 Lottie动画 | `LottieDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | ☠️ 骨架屏 | `SkeletonViewDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 🌹 弹出方式 | `SwiftEntryKitDemoVC` | 待移植 | — | — |
-| Pods集成@其他外源框架使用示例 | 💬 LiveChat | `LiveChatDemoVC` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | 🌍 JobsNetworking 公共网络接口 | `JobsNetworkingListDemoVC` | 子目录 | 同主导航 | — |
-| Pods集成@网络请求适用示例 | ↳ Demo@ 请求接口.swift | `JobsNetworkingListDemoVC.requestAPI` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ Demo@ 上传文件.swift | `JobsNetworkingListDemoVC.uploadFile` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | ↳ Demo@ 同步并发请求.swift | `JobsNetworkingListDemoVC.concurrentRequests` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ Demo@ 下载文件到本地.swift | `JobsNetworkingListDemoVC.downloadToLocal` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | ↳ Demo@ 一般数据请求.swift | `JobsNetworkingListDemoVC.generalRequest` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | 🌍 JobsNetworking 本地模拟数据 | `JobsNetworkingDemoVC` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | 🐒 猿题库网络请求框架@Objc | `YTKNetworkDemoVC` | 子目录 | 同主导航 | — |
-| Pods集成@网络请求适用示例 | ↳ GET | `YTKNetworkDemoVC.GET` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ POST | `YTKNetworkDemoVC.POST` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ PUT | `YTKNetworkDemoVC.PUT` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ DELETE | `YTKNetworkDemoVC.DELETE` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ PATCH | `YTKNetworkDemoVC.PATCH` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | ↳ HEAD | `YTKNetworkDemoVC.HEAD` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ OPTIONS | `YTKNetworkDemoVC.OPTIONS` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — |
-| Pods集成@网络请求适用示例 | ↳ CONNECT | `YTKNetworkDemoVC.CONNECT` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | ↳ TRACE | `YTKNetworkDemoVC.TRACE` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| Pods集成@网络请求适用示例 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | 待移植 | — | — |
-| Pods集成@网络请求适用示例 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 待移植 | — | — |
-| 3rd集成@区分设备条件编译 | 🚀 Unity | `UnityDemoVC` | 待移植 | — | — |
-| 3rd集成@区分设备条件编译 | 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 待移植 | — | — |
-| 直播项目相关 | ⏺️ 本地录制到系统相册 | `HKLocalRecordVC` | 待移植 | — | — |
-| 直播项目相关 | 🌘 直播间@滚动留言 | `LiveCommentDemoVC` | 待移植 | — | — |
-| 直播项目相关 | 📺 直播推流 | `HKLiveVC` | 待移植 | — | — |
-| 直播项目相关 | 📹 播放器@BMPlayer(🛜 网络流量监控) | `BMPlayerDemoVC` | 待移植 | — | — |
-| 直播项目相关 | 📹 播放器@PNPlayer | `PNPlayerDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🗜️ UITableViewCell的折叠效果 | `FoldTableDemoVC` | 待移植 | — | — |
-| 炫技特效 | 👛 钱包卡片效果 | `JobsWalletDemoVC` | 待移植 | — | — |
-| 炫技特效 | ☁️ 镂空特效 | `TransparentRegionVC` | 待移植 | — | — |
-| 炫技特效 | 🧩 打马赛克 | `MosaicDemoListVC` | 子目录 | 同主导航 | — |
-| 炫技特效 | ↳ 整图粗细马赛克 | `MosaicDemoListVC.wholeImage` | 待移植 | — | — |
-| 炫技特效 | ↳ 手势涂抹马赛克 | `MosaicDemoListVC.brush` | 待移植 | — | — |
-| 炫技特效 | 👍 长按点赞冒泡 | `JobsLongPressLikeDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🔴 抖音双球刷新动画 | `JobsDouyinRefreshDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🌍 球形特效（可拖动点选） | `SphereDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🔘 不规则形状按钮 | `IrregularButtonDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🃏 GXCard 式滑动卡片堆 | `JobsCardStackDemoVC` | 待移植 | — | — |
-| 炫技特效 | ↕️ 指定 Y 区间拖动并吸附 | `JobsDockingScrollDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🧭 苹果滑动开锁@带骨架屏的呼吸效果 | `SlideToUnlockDemoVC` | 待移植 | — | — |
-| 炫技特效 | 🔒 手势解锁 | `GestureUnlockDemoVC` | 待移植 | — | — |
-| 炫技特效 | ⏱️ 仪表盘 | `FTDashboadDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 🔘 按钮的替代解决方案 | `JobsButtonDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 🔘 按钮 | `UIButtonDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 🔘 依据状态为按钮设置不同背景颜色 | `UIButtonBackgroundColorDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 🌞 BaseWebView | `BaseWebViewDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | ✍️ UITextField | `UITextFieldDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | ✍️ UITextView | `UITextViewDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | ✍️ 手写板｜本地保存与离开确认 | `JobsHandwritingDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | 🗄️ UITableView | `EmptyTableViewDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | 🗄️ UITableView设置圆角和边距 | `UITableViewCellCornerDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | 🗄️ UICollectionView | `EmptyCollectionViewDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | 💬 JobsSwiftComment | `JobsSwiftCommentDemoVC` | 待移植 | — | — |
-| 实用UI@Sys | 🔍 JobsSwiftSearcher | `JobsSwiftSearcherDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 👆 3D Touch / Context Menu | `JobsContextMenuDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用UI@Sys | 😂 按钮完全覆盖在 Cell 上 | `JobsButtonCoverCellDemoListVC` | 子目录 | 同主导航 | — |
-| 实用UI@Sys | ↳ UITableViewCell 形式 | `JobsButtonCoverCellDemoListVC.tableView` | 待移植 | — | — |
-| 实用UI@Sys | ↳ UICollectionViewCell 形式 | `JobsButtonCoverCellDemoListVC.collectionView` | 待移植 | — | — |
-| 实用UI@Sys | 🧭 系统导航栏@富文本标题 | `JobsNavigationDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🪲 JobsDebugPanel 调试面板与环境切换 | `JobsDebugPanelDemoVC` | 待移植 | — | — |
-| 实用工具集 | 📢 本地通知 | `LocalNotificationDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🧹 JobsSwiftRefresher | `JobsSwiftRefresherDemoVC` | 待移植 | — | — |
-| 实用工具集 | ⌨️ 键盘 | `KeyboardDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | 📷 相机/相册/录像与照片滤镜 | `PhotoAlbumDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🔐 图片加盐后转字符串存取 | `JobsSaltedImageStoreDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🎲 随机数测试模块 | `JobsRandomNumberDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | 🌍 JobsSwiftCountryCodeCtrl | `JobsSwiftCountryCodeCtrlDemoVC` | 待移植 | — | — |
-| 实用工具集 | 📅 JobsSwiftCalendar | `JobsSwiftCalendarDemoVC` | 待移植 | — | — |
-| 实用工具集 | 📊 JobsSwiftExcel｜任意冻结列与四种文字策略 | `JobsSwiftExcelDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🔥 JobsSwiftPatch | `JobsSwiftPatchDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🕹️ ControlEvents | `JobsControlEventsDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | ➕ 数字步进输入 | `JobsSwiftNumberStepperDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | 图形验证码 | `JobsSwiftGraphicCaptchaDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🌍 JobsTabBarCtrl | `TabBarDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🏷️ Toast | `ToastDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | ⚠️ 系统的弹出框 | `UIAlertDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 实用工具集 | 🐎 二维码/条形码 | `QRCodeDemoVC` | 待移植 | — | — |
-| 实用工具集 | 👮 中国大陆公民身份证号码校验 | `CNIDDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🧧 TraitChange | `TraitChangeDemoVC` | 待移植 | — | — |
-| 实用工具集 | 🚀 JobsOpen | `JobsOpenDemoVC` | 待移植 | — | — |
-| 实用工具集 | SnapKit 约束动画 | `SnapKitAnimationDemoVC` | 待移植 | — | — |
-| 一些常见功能模块页面 | 消息 | `MessageListDemoVC` | 已接入 | 普通站内信与半模态进阶列表 | [消息 Demo](../entry/src/main/ets/ui/MessageLab.ets) |
-| 一些常见功能模块页面 | 📝 图文发帖编辑与草稿存取 | `JobsPostDraftDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 一些常见功能模块页面 | 🔥 编辑个人资料 | `LGOEditProfileDemoVC` | 待移植 | — | — |
-| 一些常见功能模块页面 | 🏠 首页联动 | `HomeLinkageDemoListVC` | 子目录 | 同主导航 | — |
-| 一些常见功能模块页面 | ↳ 🏠 首页联动 | `HomeLinkageDemoListVC.cashback` | 待移植 | — | — |
-| 一些常见功能模块页面 | ↳ 🧭 首页联动切换子页面@Pod | `HomeLinkageDemoListVC.linkageMenu` | 待移植 | — | 子目录中仅显示标题 |
-| 一些常见功能模块页面 | 🔑 JobsAppDoor｜双风格认证 | `JobsAppDoorDemoVC` | 待移植 | — | — |
-| JXSegmentedView | 首页联动 | `CashbackRootVC` | 待移植 | — | — |
-| 富文本/普通文本处理 | 📚 Markdown 文档浏览器 | `JobsMarkdownDocumentsDemoVC` | 待移植 | — | — |
-| 富文本/普通文本处理 | 🌋 富文本 | `RichTextDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 富文本/普通文本处理 | 🌋 普通文本和富文本的融合数据类型 | `JobsTextDemoVC` | 待移植 | — | — |
-| 富文本/普通文本处理 | 🗜️ 字符串压缩、解压 | `JobsStringCompressionDemoVC` | 待移植 | — | — |
-| 安全推页面（高度自定义） | 🧩 UIView支持上下左右Push和原路返回 | `JobsViewPushDemoVC` | 待移植 | — | — |
-| 安全推页面（高度自定义） | 🗂️ 侧滑抽屉：方向、比例与跟随模式 | `JobsSideDrawerDemoVC` | 待移植 | — | — |
-| 安全推页面（高度自定义） | ⛑️ 支持上下左右安全Push和原路返回 | `SafetyPushDemoVC` | 待移植 | — | — |
-| 安全推页面（高度自定义） | ⛑️ 安全Present | `SafetyPresentDemoVC` | 待移植 | — | — |
-| 其他 | 📦 本地 SPM 综合能力 | `SwiftPackageManagerDemoVC` | 待移植 | — | — |
-| 其他 | 🛢️ 解码 | `SafeCodableDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — |
-| 其他 | ❄️ 雪花算法 | `SnowflakeDemoVC` | 待移植 | — | — |
+| 分组 | Swift UIKit 入口 | 控制器 ID | 状态 | 本工程 | 说明 | Swift 源码与实屏 | 鸿蒙复查 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 微应用与容器技术学习 | 微应用 / 微程序：JS 与 Native 白名单桥接 | `JobsMicroApplicationDemoVC` | 已接入 | [MicroAppLab.ets](../entry/src/main/ets/ui/MicroAppLab.ets) | ArkWeb 本地网页与原生白名单、参数校验和草稿持久化 | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift>) · 调试入口有截图 | 实屏已打开，宿主回包、两类拒绝、保存和重新加载通过 |
+| 微应用与容器技术学习 | 应用多开：宿主内独立账号会话 | `JobsMultiSessionDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 微应用与容器技术学习 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 微应用与容器技术学习 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 微应用与容器技术学习 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 数据库 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
+| 数据库 | FMDB示例 | `FMDBDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
+| 数据库 | Realm示例 | `JobsRealmDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmDemoVC.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
+| 数据库 | WCDB 示例 | `WCDBDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/Demo@WCDB.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
+| 数据库 | ObjectBox | `ObjectBoxDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/ObjectBoxDemoVC.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
+| 系统能力与硬件通信 | 应用间跳转 | `JobsAppJumpDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | Rust OCR 离线识别 | `JobsRustOCRDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@RustOCR/JobsRustOCRDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | ARKit · 空间实验室 | `JobsARKitDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ARKit/JobsARKitDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | Core Text 排版实验 | `CoreTextLearningDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 设备越狱风险检测与业务门禁 | `JobsDeviceGuardDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 本地录音与音频管理 | `JobsAudioRecorderDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 语音消息与倍速播放 | `JobsVoicePlaybackDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 📶 JobsBluetooth 全能力 Demo | `JobsBluetoothDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 🧭 CoreMotion DSL Demo | `JobsCoreMotionDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreMotion/JobsCoreMotionDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 🪟 SceneDelegate 多场景与窗口会话 | `JobsSceneDelegateDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 📳 动作切换 App 图标 | `JobsMotionAppIconDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 📸 截屏后 Tips 提示 | `JobsScreenshotTipsDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 🙈 禁止截屏：敏感内容保护 | `JobsScreenshotProtectionDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 📱 全局横竖屏切换 | `JobsLandscapeSwitchDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 系统能力与硬件通信 | 📋 系统剪贴板及粘贴提示 | `JobsClipboardCueDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 系统能力与硬件通信 | 📱 iOS Widget | `JobsWidgetDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Widget/JobsWidgetDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | 🐯 节流防抖 | `JobsWorkerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@节流防抖/JobsWorkerDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 🧠 任务中枢@TaskCenter | `TaskCenterComponentDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@任务中枢/TaskCenterComponentDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | ⏰ JobsSwiftTimer | `TimerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@时间.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 🛠️ Jobs时间管理大师 | `JobsTimerMgrDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 🎲 时时彩@单页面管理多个Timer | `JobsMultiTimerTableDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@时时彩/Demo@时时彩.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 动态时钟图标｜顺/逆时针 | `JobsImageRotationDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | 🏷️ 动效数字按钮 | `AnimatedButtonNumberDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 🐎 跑马灯 / 🛞 轮播图 | `JobsMarqueeDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@跑马灯轮播图.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | 下拉头像为轮播图 | `JobsAvatarHistoryDemoVC` | 已接入 | [页面](../entry/src/main/ets/ui/ProfileInteractionsLab.ets) | 下拉展开、混合轮播、原生相册／拍照入口 | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 💥 倒计时按钮 | `JobsCountdownDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@倒计时.swift>) · 调试入口有截图 | 实屏已打开，开始、暂停、重置通过 |
+| JobsSwiftTimer系列衍生产品 | 时钟 | `ClockDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@钟.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 🎲 抽奖轮盘@仿系统减速曲线 | `LuckyWheelDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@抽奖轮盘/Demo@抽奖轮盘.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | 🧧 红包雨 | `RedPacketRainDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@红包雨/Demo@红包雨.swift>) · 调试入口有截图 | 实屏确认占位 |
+| JobsSwiftTimer系列衍生产品 | 💣 任意UIView.layer@导火索倒计时效果 | `JobsCountdownLayerDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 系统进度条 | `JobsSysProgressDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| JobsSwiftTimer系列衍生产品 | 自定义进度条（进度值+前进方向） | `JobsProgressDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| Label | 🏷️ 动效数字标签 | `AnimationEffectLabelDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动效数字标签/Demo@动效数字（普通标签）.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Label | 🏷️ UILabel+Scrolling｜四种定尺寸文字策略 | `UILabelScrollingDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Label | 🏷️ UILabel / UIButton.titleLabel 表现列表 | `JobsLabelBehaviorDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Label | 🏷️ 可交互自定义 Label | `JobsInteractiveLabelDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| Label | • 带小圆点文本及对齐 | `JobsBulletTextDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| Label | 🔄 UILabel 文字旋转 | `JobsLabelRotationDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 阿里巴巴矢量图标库 | JobsIconfont｜图片、图标字体与文字字体 | `JobsIconfontDemoListVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontDemoListVC.swift>) · 调试入口有截图 | 实屏已打开子目录 |
+| 阿里巴巴矢量图标库 | ↳ 远程图片与错误兜底 | `JobsIconfontDemoListVC.remoteImage` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 阿里巴巴矢量图标库 | ↳ 列表复用与防串图 | `JobsIconfontDemoListVC.reuse` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 阿里巴巴矢量图标库 | ↳ 缓存命中、清理与重载 | `JobsIconfontDemoListVC.cache` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 阿里巴巴矢量图标库 | ↳ Icon Font / Unicode / UIImage | `JobsIconfontDemoListVC.iconFont` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 阿里巴巴矢量图标库 | ↳ 阿里妈妈文字字体 | `JobsIconfontDemoListVC.textFont` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🔽 下拉三角小菜单 | `FSPopoverDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@FSPopoverView.swift>) · 调试入口有截图 | 实屏已打开 |
+| Pods集成@其他外源框架使用示例 | 🏞️ 利用第三方进行图片加载 | `PicLoadDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@图片加载/Demo@图片加载.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🍚 选择器 | `BRPickerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@BRPickerViewSwift.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🌛 朋友圈@GKPhotoBrowserByUIKit | `GKPhotoBrowserByUIKitDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🌛 朋友圈@GKPhotoBrowserByTexture | `GKPhotoBrowserByTextureSwiftSupportDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 📖 Texture | `ComponentKitLikeKitchenSinkVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Texture/Demo@Texture.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 📅 日历 | `LunarDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Lunar.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 📊 Excel | `XLSXDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@XLSX/Demo@XLSX.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🪵 PDF | `PDFDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@PDF.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 😝 PromiseKit | `PromiseKitDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@PromiseKit/PromiseKitDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🧒 Lottie动画 | `LottieDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Lottie.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | ☠️ 骨架屏 | `SkeletonViewDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@骨架屏视图/Demo@骨架屏视图.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 🌹 弹出方式 | `SwiftEntryKitDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@其他外源框架使用示例 | 💬 LiveChat | `LiveChatDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@LiveChat.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | 🌍 JobsNetworking 公共网络接口 | `JobsNetworkingListDemoVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift>) · 调试入口有截图 | 实屏已打开子目录 |
+| Pods集成@网络请求适用示例 | ↳ Demo@ 请求接口.swift | `JobsNetworkingListDemoVC.requestAPI` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift>) · 共用控制器，调试入口有截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ Demo@ 上传文件.swift | `JobsNetworkingListDemoVC.uploadFile` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | ↳ Demo@ 同步并发请求.swift | `JobsNetworkingListDemoVC.concurrentRequests` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift>) · 共用控制器，调试入口有截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ Demo@ 下载文件到本地.swift | `JobsNetworkingListDemoVC.downloadToLocal` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | ↳ Demo@ 一般数据请求.swift | `JobsNetworkingListDemoVC.generalRequest` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift>) · 共用控制器，调试入口有截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | 🌍 JobsNetworking 本地模拟数据 | `JobsNetworkingDemoVC` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | 🐒 猿题库网络请求框架@Objc | `YTKNetworkDemoVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 调试入口有截图 | 实屏已打开子目录 |
+| Pods集成@网络请求适用示例 | ↳ GET | `YTKNetworkDemoVC.GET` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ POST | `YTKNetworkDemoVC.POST` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ PUT | `YTKNetworkDemoVC.PUT` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ DELETE | `YTKNetworkDemoVC.DELETE` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ PATCH | `YTKNetworkDemoVC.PATCH` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | ↳ HEAD | `YTKNetworkDemoVC.HEAD` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ OPTIONS | `YTKNetworkDemoVC.OPTIONS` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | ↳ CONNECT | `YTKNetworkDemoVC.CONNECT` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | ↳ TRACE | `YTKNetworkDemoVC.TRACE` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · 正式列表点按及截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 已接入 | [NetworkLab.ets](../entry/src/main/ets/ui/NetworkLab.ets) | 可编辑局域网地址、双向文本 | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| Pods集成@网络请求适用示例 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Moya/Demo@Moya.swift>) · 调试入口有截图 | 实屏确认占位 |
+| Pods集成@网络请求适用示例 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Alamofire/Demo@Alamofire.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 3rd集成@区分设备条件编译 | 🚀 Unity | `UnityDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Unity/Demo@Unity.swift>) · 需真机 | 实屏确认占位 |
+| 3rd集成@区分设备条件编译 | 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/TODO/Demo@Flutter/Demo@Flutter.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | ⏺️ 本地录制到系统相册 | `HKLocalRecordVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | 🌘 直播间@滚动留言 | `LiveCommentDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | 📺 直播推流 | `HKLiveVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@HaishinKit/HaishinKit@直播推流.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | 📹 播放器@BMPlayer(🛜 网络流量监控) | `BMPlayerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@BMPlayer/VC/Demo@BMPlayer.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | 📹 播放器@PNPlayer | `PNPlayerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@PNPlayer/Demo@PNPlayer.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🗜️ UITableViewCell的折叠效果 | `FoldTableDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 👛 钱包卡片效果 | `JobsWalletDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@钱包卡片效果/Demo@钱包卡片效果.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | ☁️ 镂空特效 | `TransparentRegionVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@镂空特效/Demo@镂空特效.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🧩 打马赛克 | `MosaicDemoListVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicDemoListVC.swift>) · 调试入口有截图 | 实屏已打开子目录 |
+| 炫技特效 | ↳ 整图粗细马赛克 | `MosaicDemoListVC.wholeImage` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicWholeImageDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | ↳ 手势涂抹马赛克 | `MosaicDemoListVC.brush` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicBrushDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 👍 长按点赞冒泡 | `JobsLongPressLikeDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🔴 抖音双球刷新动画 | `JobsDouyinRefreshDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🌍 球形特效（可拖动点选） | `SphereDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🔘 不规则形状按钮 | `IrregularButtonDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@不规则形状按钮/Demo@不规则形状按钮.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🃏 GXCard 式滑动卡片堆 | `JobsCardStackDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | ↕️ 指定 Y 区间拖动并吸附 | `JobsDockingScrollDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🧭 苹果滑动开锁@带骨架屏的呼吸效果 | `SlideToUnlockDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | 🔒 手势解锁 | `GestureUnlockDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 炫技特效 | ⏱️ 仪表盘 | `FTDashboadDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@仪表盘/Demo@仪表盘.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 🔘 按钮的替代解决方案 | `JobsButtonDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsButton/JobsButtonDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 🔘 按钮 | `UIButtonDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@按钮.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 🔘 依据状态为按钮设置不同背景颜色 | `UIButtonBackgroundColorDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 🌞 BaseWebView | `BaseWebViewDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@网页加载互动.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | ✍️ UITextField | `UITextFieldDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@输入框.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | ✍️ UITextView | `UITextViewDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@输入文本.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | ✍️ 手写板｜本地保存与离开确认 | `JobsHandwritingDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@手写板/JobsHandwritingDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 🗄️ UITableView | `EmptyTableViewDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@UITableView.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 🗄️ UITableView设置圆角和边距 | `UITableViewCellCornerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 🗄️ UICollectionView | `EmptyCollectionViewDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@UICollectionView.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 💬 JobsSwiftComment | `JobsSwiftCommentDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 🔍 JobsSwiftSearcher | `JobsSwiftSearcherDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 👆 3D Touch / Context Menu | `JobsContextMenuDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用UI@Sys | 😂 按钮完全覆盖在 Cell 上 | `JobsButtonCoverCellDemoListVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift>) · 调试入口有截图 | 实屏已打开子目录 |
+| 实用UI@Sys | ↳ UITableViewCell 形式 | `JobsButtonCoverCellDemoListVC.tableView` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | ↳ UICollectionViewCell 形式 | `JobsButtonCoverCellDemoListVC.collectionView` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 实用UI@Sys | 🧭 系统导航栏@富文本标题 | `JobsNavigationDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@系统导航栏.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🪲 JobsDebugPanel 调试面板与环境切换 | `JobsDebugPanelDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 📢 本地通知 | `LocalNotificationDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@本地通知/LocalNotificationDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🧹 JobsSwiftRefresher | `JobsSwiftRefresherDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | ⌨️ 键盘 | `KeyboardDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@键盘.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用工具集 | 📷 相机/相册/录像与照片滤镜 | `PhotoAlbumDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@相册选择/Demo@相册选择.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🔐 图片加盐后转字符串存取 | `JobsSaltedImageStoreDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🎲 随机数测试模块 | `JobsRandomNumberDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift>) · 调试入口有截图 | 实屏已打开，生成并显示四个随机数 |
+| 实用工具集 | 🌍 JobsSwiftCountryCodeCtrl | `JobsSwiftCountryCodeCtrlDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 📅 JobsSwiftCalendar | `JobsSwiftCalendarDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 📊 JobsSwiftExcel｜任意冻结列与四种文字策略 | `JobsSwiftExcelDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🔥 JobsSwiftPatch | `JobsSwiftPatchDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🕹️ ControlEvents | `JobsControlEventsDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@控制层回调.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用工具集 | ➕ 数字步进输入 | `JobsSwiftNumberStepperDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用工具集 | 图形验证码 | `JobsSwiftGraphicCaptchaDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🌍 JobsTabBarCtrl | `TabBarDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@自定义TabBar/Demo@自定义TabBar.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🏷️ Toast | `ToastDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@弹出提示.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用工具集 | ⚠️ 系统的弹出框 | `UIAlertDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@系统弹出框.swift>) · 调试入口有截图 | 实屏已打开 |
+| 实用工具集 | 🐎 二维码/条形码 | `QRCodeDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@生成二维码和条形码.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 👮 中国大陆公民身份证号码校验 | `CNIDDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🧧 TraitChange | `TraitChangeDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@测试UITraitChange.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | 🚀 JobsOpen | `JobsOpenDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@打开模块.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 实用工具集 | SnapKit 约束动画 | `SnapKitAnimationDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/SnapKitAnimationDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 一些常见功能模块页面 | 消息 | `MessageListDemoVC` | 已接入 | 普通站内信与半模态进阶列表 | [消息 Demo](../entry/src/main/ets/ui/MessageLab.ets) | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/经典的消息页面/MessageListDemoVC.swift>) · 调试入口有截图 | 实屏已打开，一般消息列表及详情通过 |
+| 一些常见功能模块页面 | 📝 图文发帖编辑与草稿存取 | `JobsPostDraftDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift>) · 调试入口有截图 | 实屏已打开 |
+| 一些常见功能模块页面 | 🔥 编辑个人资料 | `LGOEditProfileDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 一些常见功能模块页面 | 🏠 首页联动 | `HomeLinkageDemoListVC` | 子目录 | 同主导航 | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/HomeLinkageDemoListVC.swift>) · 正式入口点按及截图 | 实屏已打开子目录 |
+| 一些常见功能模块页面 | ↳ 🏠 首页联动 | `HomeLinkageDemoListVC.cashback` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/Demo@首页联动.swift>) · 正式入口验证返水和活动页 | 实屏确认占位 |
+| 一些常见功能模块页面 | ↳ 🧭 首页联动切换子页面@Pod | `HomeLinkageDemoListVC.linkageMenu` | 待移植 | — | 子目录中仅显示标题 | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift>) · 共用控制器，调试入口有截图 | 实屏确认占位 |
+| 一些常见功能模块页面 | 🔑 JobsAppDoor｜双风格认证 | `JobsAppDoorDemoVC` | 已接入 | [ProfileInteractionsLab.ets](../entry/src/main/ets/ui/ProfileInteractionsLab.ets) | 原生认证门与示例数据，后端认证待接入 | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift>) · 调试入口有截图 | 实屏已打开 |
+| JXSegmentedView | 首页联动 | `CashbackRootVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/Demo@首页联动.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 富文本/普通文本处理 | 📚 Markdown 文档浏览器 | `JobsMarkdownDocumentsDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 富文本/普通文本处理 | 🌋 富文本 | `RichTextDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@富文本/Demo@富文本.swift>) · 调试入口有截图 | 实屏已打开 |
+| 富文本/普通文本处理 | 🌋 普通文本和富文本的融合数据类型 | `JobsTextDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@JobsText.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 富文本/普通文本处理 | 🗜️ 字符串压缩、解压 | `JobsStringCompressionDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 安全推页面（高度自定义） | 🧩 UIView支持上下左右Push和原路返回 | `JobsViewPushDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsViewPush/JobsViewPushDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 安全推页面（高度自定义） | 🗂️ 侧滑抽屉：方向、比例与跟随模式 | `JobsSideDrawerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 安全推页面（高度自定义） | ⛑️ 支持上下左右安全Push和原路返回 | `SafetyPushDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 安全推页面（高度自定义） | ⛑️ 安全Present | `SafetyPresentDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@推出页面/Demo@安全Present/Demo@安全Present.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 其他 | 📦 本地 SPM 综合能力 | `SwiftPackageManagerDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 其他 | 🛢️ 解码 | `SafeCodableDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@解码.swift>) · 调试入口有截图 | 实屏已打开 |
+| 其他 | ❄️ 雪花算法 | `SnowflakeDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Snowflake.swift>) · 调试入口有截图 | 实屏确认占位 |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

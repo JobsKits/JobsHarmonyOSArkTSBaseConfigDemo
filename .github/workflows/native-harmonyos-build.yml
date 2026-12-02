@@ -1,0 +1,94 @@
+name: Native HarmonyOS ArkTS Demo build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arkts:
+    name: HarmonyOS ArkTS unsigned HAP
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download and verify HarmonyOS 6.1.1 command line tools
+        env:
+          SDK_URL: https://libsdl.org/harmonyos-devtools/commandline-tools-mac-arm64-6.1.1.280.zip
+          SDK_SHA256: 47d0e558b8285e1452f4d3611863027ec0d1135642761bef23402434e22382d4
+        run: |
+          mkdir -p "$RUNNER_TEMP/harmony-demo-logs" "$RUNNER_TEMP/harmony-sdk"
+          {
+            df -h .
+            test "$(uname -m)" = arm64
+            java -version
+            zip="$RUNNER_TEMP/harmony-clt.zip"
+            curl --proto '=https' --location --fail --silent --show-error \
+              --retry 2 --connect-timeout 30 --max-time 900 "$SDK_URL" -o "$zip"
+            printf '%s  %s\n' "$SDK_SHA256" "$zip" | shasum -a 256 -c
+            unzip -q "$zip" -d "$RUNNER_TEMP/harmony-sdk"
+            rm "$zip"
+            sdk="$RUNNER_TEMP/harmony-sdk/command-line-tools"
+            test -x "$sdk/tool/node/bin/node"
+            test -d "$sdk/sdk/default/openharmony/ets"
+            "$sdk/tool/node/bin/node" --version
+            printf 'JOBS_HARMONY_CLT_HOME=%s\n' "$sdk" >> "$GITHUB_ENV"
+            df -h .
+          } 2>&1 | tee "$RUNNER_TEMP/harmony-demo-logs/toolchain.log"
+
+      - name: Install the local HAR, run postInstall and build the HAP
+        run: |
+          zsh Tools/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-demo-logs/build.log"
+
+      - name: Verify the unsigned HAP archive
+        run: |
+          hap=entry/build/default/outputs/default/entry-default-unsigned.hap
+          test -s "$hap"
+          unzip -tq "$hap"
+          unzip -Z1 "$hap" > "$RUNNER_TEMP/harmony-demo-logs/hap-entries.txt"
+          grep -Fx 'module.json' "$RUNNER_TEMP/harmony-demo-logs/hap-entries.txt"
+          grep -Fx 'ets/modules.abc' "$RUNNER_TEMP/harmony-demo-logs/hap-entries.txt"
+          grep -Fx 'resources/rawfile/catalog.json' "$RUNNER_TEMP/harmony-demo-logs/hap-entries.txt"
+          unzip -p "$hap" module.json | python3 -c 'import json, sys; assert json.load(sys.stdin)["app"]["bundleName"] == "com.jobs.harmonyos"'
+          unzip -p "$hap" ets/modules.abc | python3 -c 'import sys; assert sys.stdin.buffer.read().startswith(b"PANDA")'
+          unzip -p "$hap" resources/rawfile/catalog.json | cmp - entry/src/main/resources/rawfile/catalog.json
+
+      - name: Upload the unsigned HAP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-harmonyos-arkts-unsigned-hap
+          path: entry/build/default/outputs/default/entry-default-unsigned.hap
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-harmonyos-arkts-logs
+          path: ${{ runner.temp }}/harmony-demo-logs/
+          if-no-files-found: ignore
+          retention-days: 7
