@@ -61,7 +61,7 @@ jobs:
 
       - name: Install the local HAR, run postInstall and build the HAP
         run: |
-          zsh Tools/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-demo-logs/build.log"
+          zsh Scripts/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-demo-logs/build.log"
 
       - name: Verify the unsigned HAP archive
         run: |

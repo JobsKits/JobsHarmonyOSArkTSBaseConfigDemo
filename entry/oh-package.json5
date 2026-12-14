@@ -4,6 +4,7 @@
   "dependencies": {
     "jobs_advanced_messages": "file:../JobsByHarmonyPackages/jobs_advanced_messages",
     "jobs_demo": "file:../JobsByHarmonyPackages/jobs_demo",
-    "jobs_media_source_sheet": "file:../JobsByHarmonyPackages/jobs_media_source_sheet"
+    "jobs_media_source_sheet": "file:../JobsByHarmonyPackages/jobs_media_source_sheet",
+    "jobs_media_grid": "file:../JobsByHarmonyPackages/jobs_media_grid"
   }
 }

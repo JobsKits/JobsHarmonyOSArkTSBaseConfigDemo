@@ -13,3 +13,13 @@ local.properties
 *.cer
 *.p7b
 **/BuildProfile.ets
+
+# ScriptsByAI — 本机项目级 Codex Skills
+/skills-lock.json
+/.agents/.jobs-skills-sync.lock
+/.agents/skills/jobs-github-actions/
+/.agents/skills/jobs-git-repository/
+/.agents/skills/jobs-markdown-docs/
+/.agents/skills/jobs-macos-shell/
+/.agents/skills/jobs-gui/
+/.agents/skills/jobs-software-project/

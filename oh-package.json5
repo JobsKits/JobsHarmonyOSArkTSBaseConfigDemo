@@ -4,5 +4,5 @@
   "modelVersion": "6.1.1",
   "description": "Jobs native HarmonyOS ArkUI Demo",
   "dependencies": {},
-  "hooks": { "postInstall": "node Tools/postinstall.mjs" }
+  "hooks": { "postInstall": "node Scripts/postinstall.mjs" }
 }

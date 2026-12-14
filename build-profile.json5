@@ -1,32 +1,71 @@
 {
   "app": {
-    "products": [{
-      "name": "default",
-      "runtimeOS": "HarmonyOS",
-      "compatibleSdkVersion": "5.0.0(12)",
-      "compileSdkVersion": "6.1.1(24)",
-      "targetSdkVersion": "6.1.1(24)",
-      "buildOption": {
-        "strictMode": {
-          "useNormalizedOHMUrl": true,
-          "caseSensitiveCheck": true
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "runtimeOS": "HarmonyOS",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "buildOption": {
+          "strictMode": {
+            "useNormalizedOHMUrl": true,
+            "caseSensitiveCheck": true
+          }
         }
       }
-    }],
-    "buildModeSet": [{ "name": "debug" }, { "name": "release" }]
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/jobs/.ohos/config/default_JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo_hyHnHRKIoRX-1GyV2TrX3JTH0d3ILZQ93_DSOPFfd_A=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B59E1464C280934617A8DF722EE7011A597CAD1D11628241EB03D8AF1E115258FA0945FA94E84CB",
+          "profile": "/Users/jobs/.ohos/config/default_JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo_hyHnHRKIoRX-1GyV2TrX3JTH0d3ILZQ93_DSOPFfd_A=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/jobs/.ohos/config/default_JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo_hyHnHRKIoRX-1GyV2TrX3JTH0d3ILZQ93_DSOPFfd_A=.p12",
+          "storePassword": "0000001BE2C92C65B8B9C59384D318122CDA56FBBD4CD816E73E2119E79AA031DF25C2C2912CE0165B5FB7"
+        }
+      }
+    ]
   },
-  "modules": [{
-    "name": "entry",
-    "srcPath": "./entry",
-    "targets": [{ "name": "default", "applyToProducts": ["default"] }]
-  }, {
-    "name": "jobs_demo",
-    "srcPath": "./JobsByHarmonyPackages/jobs_demo"
-  }, {
-    "name": "jobs_advanced_messages",
-    "srcPath": "./JobsByHarmonyPackages/jobs_advanced_messages"
-  }, {
-    "name": "jobs_media_source_sheet",
-    "srcPath": "./JobsByHarmonyPackages/jobs_media_source_sheet"
-  }]
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jobs_demo",
+      "srcPath": "./JobsByHarmonyPackages/jobs_demo"
+    },
+    {
+      "name": "jobs_advanced_messages",
+      "srcPath": "./JobsByHarmonyPackages/jobs_advanced_messages"
+    },
+    {
+      "name": "jobs_media_source_sheet",
+      "srcPath": "./JobsByHarmonyPackages/jobs_media_source_sheet"
+    },
+    {
+      "name": "jobs_media_grid",
+      "srcPath": "./JobsByHarmonyPackages/jobs_media_grid"
+    }
+  ]
 }

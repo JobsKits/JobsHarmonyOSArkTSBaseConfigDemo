@@ -1,7 +1,7 @@
 import { pasteboard } from '@kit.BasicServicesKit';
 import { DemoPreferences, Palette, StoredRecord, implementedKind, paletteFor, remainingSeconds } from 'jobs_demo';
-import { MicroAppLab } from './MicroAppLab';
-import { DemoAction } from './DemoAction';
+import { MicroAppLab } from '../micro-apps/MicroAppLab';
+import { DemoAction } from '../../DemoAction';
 
 interface CheckedPerson {
   name?: string;

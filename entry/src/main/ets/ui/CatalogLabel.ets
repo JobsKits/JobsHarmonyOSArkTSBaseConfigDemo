@@ -1,8 +1,10 @@
+import { paletteFor } from 'jobs_demo';
+
 @Component
 export struct CatalogLabel {
   @Prop @Watch('updateAnimation') text: string = '';
   @Prop @Watch('updateAnimation') strategy: string = '连续跑马灯';
-  @Prop foreground: string = '#151518';
+  @Prop foreground: string = paletteFor('light', false).text;
   @Prop labelFontSize: number = 16;
   @Prop weight: FontWeight = FontWeight.Medium;
   @State private viewport: number = 0;

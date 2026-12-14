@@ -1,17 +1,18 @@
 import { common } from '@kit.AbilityKit';
-import { deviceInfo, pasteboard } from '@kit.BasicServicesKit';
+import { deviceInfo, pasteboard, systemDateTime } from '@kit.BasicServicesKit';
 import {
   CatalogEntry, CatalogStore, DemoPreferences, LanguageOption, Palette, effectiveLanguage, languageOptions,
   implementedKind, nextTheme, paletteFor
 } from 'jobs_demo';
-import { DemoLabs } from '../ui/DemoLabs';
+import { DemoLabs } from '../ui/Sections/shared/DemoLabs';
 import { CatalogLabel } from '../ui/CatalogLabel';
 import { SettingsRow } from '../ui/SettingsRow';
-import { ProfileInteractionsLab } from '../ui/ProfileInteractionsLab';
-import { NetworkLab } from '../ui/NetworkLab';
-import { TimerCenter } from '../ui/TimerCenter';
-import { MessageLab } from '../ui/MessageLab';
+import { ProfileInteractionsLab } from '../ui/Sections/shared/ProfileInteractionsLab';
+import { NetworkLab } from '../ui/Sections/networking/NetworkLab';
+import { TimerCenter } from '../ui/Sections/timers/TimerCenter';
+import { MessageLab } from '../ui/Sections/feature-pages/MessageLab';
 import { JobsMessageItem } from 'jobs_advanced_messages';
+import { GridLab } from '../ui/Sections/basic-navigation/GridLab';
 
 const home: string = '@home';
 const search: string = '@search';
@@ -94,6 +95,12 @@ struct Index {
   private splashTimeout: number = -1;
   private clockStartX: number = 72;
   private clockStartY: number = 92;
+  private clockFinger: number = -1;
+  private clockDownX: number = 0;
+  private clockDownY: number = 0;
+  private clockDownTime: number = 0;
+  private clockMoved: boolean = false;
+  private clockDragging: boolean = false;
   private homeOffset: number = 0;
   private homeAtEnd: boolean = false;
   private pendingHomeRestore: boolean = false;
@@ -653,13 +660,62 @@ struct Index {
     this.homeScroller.scrollEdge(this.homeAtEnd ? Edge.Bottom : Edge.Top);
   }
 
-  private updateClockPosition(offsetX: number, offsetY: number): void {
-    this.clockX = Math.max(56, Math.min(this.screenWidth - 56, this.clockStartX + offsetX));
-    this.clockY = Math.max(32, Math.min(this.screenHeight - 32, this.clockStartY + offsetY));
+  private setClockVisible(visible: boolean): void {
+    this.showClock = visible;
+    this.preferences?.save('clock', visible);
   }
 
-  private finishClockMove(): void {
-    this.clockX = this.clockX < this.screenWidth / 2 ? 56 : this.screenWidth - 56;
+  private handleClockTouch(event: TouchEvent): void {
+    event.stopPropagation();
+    const finger = event.changedTouches[0];
+    let now = -1;
+    try {
+      now = systemDateTime.getUptime(systemDateTime.TimeType.ACTIVE);
+    } catch {
+      // 缺失计时依据时按取消处理，不能误关时钟。
+    }
+    if (event.type === TouchType.Cancel || event.touches.length > 1 || !finger || now < 0) {
+      if (this.clockDragging) {
+        this.clockX = this.clockStartX;
+        this.clockY = this.clockStartY;
+      }
+      this.clockFinger = -1;
+      this.clockMoved = true;
+      this.clockDragging = false;
+      return;
+    }
+    if (event.type === TouchType.Down) {
+      this.clockFinger = finger.id;
+      this.clockDownTime = now;
+      this.clockDownX = finger.windowX;
+      this.clockDownY = finger.windowY;
+      this.clockStartX = this.clockX;
+      this.clockStartY = this.clockY;
+      this.clockMoved = false;
+      this.clockDragging = false;
+      return;
+    }
+    if (finger.id !== this.clockFinger) return;
+    const dx = finger.windowX - this.clockDownX;
+    const dy = finger.windowY - this.clockDownY;
+    // 首次越界后只认拖动，回到起点也不触发关闭。
+    const held = now - this.clockDownTime >= 450;
+    if (!this.clockMoved && Math.hypot(dx, dy) > 6) {
+      this.clockMoved = true;
+      this.clockDragging = held;
+    }
+    if (this.clockDragging) {
+      this.clockX = Math.max(56, Math.min(this.screenWidth - 56, this.clockStartX + dx));
+      this.clockY = Math.max(32, Math.min(this.screenHeight - 32, this.clockStartY + dy));
+    }
+    if (event.type !== TouchType.Up) return;
+    this.clockFinger = -1;
+    if (this.clockDragging) {
+      this.clockX = this.clockX < this.screenWidth / 2 ? 56 : this.screenWidth - 56;
+      this.clockDragging = false;
+    } else if (!this.clockMoved && held) {
+      this.setClockVisible(false);
+    }
   }
 
   @Builder
@@ -703,10 +759,7 @@ struct Index {
           SettingsRow({
             label: this.text(this.showClock ? '悬浮时间：开' : '悬浮时间：关'),
             accessory: '›', palette: this.color(),
-            onSelect: () => {
-              this.showClock = !this.showClock;
-              this.preferences?.save('clock', this.showClock);
-            }
+            onSelect: () => this.setClockVisible(!this.showClock)
           });
           this.separator();
           SettingsRow({
@@ -890,6 +943,8 @@ struct Index {
           });
         } else if (id === 'JobsAvatarHistoryDemoVC' || id === 'JobsAppDoorDemoVC') {
           ProfileInteractionsLab({ demoId: id, palette: this.color(), localize: (label: string) => this.text(label) });
+        } else if (id === 'JobsMediaGridDemo' || id === 'JobsMomentsGridDemo') {
+          GridLab({ palette: this.color(), moments: id === 'JobsMomentsGridDemo' });
         } else if (implementedKind(id) === 'network') {
           NetworkLab({ demoId: id, palette: this.color() });
         } else if (implementedKind(id) === 'tasks') {
@@ -993,15 +1048,11 @@ struct Index {
         }.width('100%');
       }.width(112).height(62).padding({ left: 5, right: 5 }).backgroundColor('#1565C0').borderRadius(10)
         .position({ x: this.clockX - 56 + this.drawerContentOffset(), y: this.clockY - 31 }).id('jobs.root.time')
-        .accessibilityText(this.text('世界时钟')).onClick(() => this.goto(worldClock))
-        .gesture(GestureGroup(GestureMode.Sequence,
-          LongPressGesture({ duration: 450 }).onAction(() => {
-            this.clockStartX = this.clockX;
-            this.clockStartY = this.clockY;
-          }),
-          PanGesture().onActionUpdate(event => this.updateClockPosition(event.offsetX, event.offsetY))
-            .onActionEnd(() => this.finishClockMove())
-        ));
+        .accessibilityText(this.text('世界时钟'))
+        .onTouch(event => this.handleClockTouch(event))
+        .onClick(() => {
+          if (this.showClock && !this.clockMoved) this.goto(worldClock);
+        });
     }
     Button(this.text('按'), { type: ButtonType.Normal }).width(49).height(49).padding(0)
       .fontColor(Color.White).fontSize(15).backgroundColor('#C52BCF').borderRadius(25)

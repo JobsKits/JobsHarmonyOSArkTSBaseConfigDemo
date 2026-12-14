@@ -17,6 +17,9 @@ assert.equal(await realpath(new URL('entry/oh_modules/jobs_media_source_sheet', 
 assert.equal(manifest.dependencies.jobs_advanced_messages, 'file:../JobsByHarmonyPackages/jobs_advanced_messages');
 assert.equal(await realpath(new URL('entry/oh_modules/jobs_advanced_messages', root)),
   await realpath(new URL('JobsByHarmonyPackages/jobs_advanced_messages/', root)));
+assert.equal(manifest.dependencies.jobs_media_grid, 'file:../JobsByHarmonyPackages/jobs_media_grid');
+assert.equal(await realpath(new URL('entry/oh_modules/jobs_media_grid', root)),
+  await realpath(new URL('JobsByHarmonyPackages/jobs_media_grid/', root)));
 
 const raw = 'entry/src/main/resources/rawfile/';
 const catalog = await json(raw + 'catalog.json');
@@ -31,12 +34,12 @@ function visit(items) {
     if (item.children) visit(item.children);
   }
 }
-assert.equal(catalog.length, 18);
-assert.equal(catalog.flatMap(group => group.children).length, 143);
+assert.equal(catalog.length, 19);
+assert.equal(catalog.flatMap(group => group.children).length, 145);
 visit(catalog);
-assert.equal(ids.size - catalog.length, 168);
+assert.equal(ids.size - catalog.length, 170);
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
-for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'microapp-lesson.html']) {
+for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'microapp-lesson.html', 'welcome_video.mp4']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
 }
-console.log('HarmonyOS postInstall verified the local HARs, 168 Demo routes, translations and Jobs assets.');
+console.log('HarmonyOS postInstall verified the local HARs, 170 Demo routes, translations and Jobs assets.');
