@@ -35,11 +35,24 @@ function visit(items) {
   }
 }
 assert.equal(catalog.length, 19);
-assert.equal(catalog.flatMap(group => group.children).length, 145);
+assert.equal(catalog.flatMap(group => group.children).length, 146);
 visit(catalog);
-assert.equal(ids.size - catalog.length, 170);
+assert.equal(ids.size - catalog.length, 171);
+assert(catalog.find(group => group.id === 'database').children.some(item => item.id === 'JobsMobileDBDemo'));
+const mobile = await json('JobsByHarmonyPackages/JobsMobileDB/oh-package.json5');
+assert.equal(mobile.name, 'jobs_mobile_db');
+assert.equal((await json('entry/oh-package.json5')).dependencies.jobs_mobile_db,
+  'file:../JobsByHarmonyPackages/JobsMobileDB');
+assert.equal(await realpath(new URL('entry/oh_modules/jobs_mobile_db', root)),
+  await realpath(new URL('JobsByHarmonyPackages/JobsMobileDB/', root)));
+for (const abi of ['arm64-v8a', 'x86_64']) {
+  const path = 'JobsByHarmonyPackages/JobsMobileDB/libs/' + abi + '/libjmdb_demo.so';
+  const so = await readFile(new URL(path, root));
+  assert.equal(so.subarray(0, 4).toString('hex'), '7f454c46', path);
+  assert.equal(so.readUInt16LE(18), abi === 'arm64-v8a' ? 183 : 62, path);
+}
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
 for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'microapp-lesson.html', 'welcome_video.mp4']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
 }
-console.log('HarmonyOS postInstall verified the local HARs, 170 Demo routes, translations and Jobs assets.');
+console.log('HarmonyOS postInstall verified the local HARs, 171 Demo routes, translations and Jobs assets.');

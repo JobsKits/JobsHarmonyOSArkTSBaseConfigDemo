@@ -1,5 +1,17 @@
 # <span id="前言">原生 HarmonyOS ArkTS Demo</span>
 
+[![HarmonyOS · ArkTS](https://img.shields.io/badge/HarmonyOS-ArkTS-2267b2)](./entry)
+[![HarmonyOS 最低兼容 SDK](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/main/build-profile.json5&query=%24.app.products%5B0%5D.compatibleSdkVersion&label=min%20SDK&color=0f766e)](./build-profile.json5)
+[![设备类型](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/main/entry/src/main/module.json5&query=%24.module.deviceTypes%5B*%5D&label=devices&color=0369a1)](./entry/src/main/module.json5)
+[![HAP · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/native-harmonyos-build.yml?branch=main&label=HAP&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/actions/workflows/native-harmonyos-build.yml?query=branch%3Amain)<br>
+[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo)
+[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/forks)
+[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/issues)
+[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/pulls)
+[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/commits/main/)
+[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo)
+[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/tree/main)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
@@ -10,6 +22,8 @@
 
 首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<entry/src/main/ets/ui/Sections/README.md>)。
 
+从首页 → 数据库 → [**JobsMobileDB**](./entry/src/main/ets/ui/Sections/database/README.md) 进入离线消息演示。[本地库](./JobsByHarmonyPackages/JobsMobileDB/README.md)提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。未签名安装包已编译，运行待验。[验证记录](./项目相关报告/JobsMobileDB/verification.json)
+
 ## 一、构建和运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 在 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 打开此目录，选择 `entry` 模块。编译 SDK、目标 API 和 Hvigor 插件随当前 DevEco 工具链，应用最低兼容 API 12。DevEco 会提示可显式配置目标 API，留空时构建自动沿用编译 SDK。 [华为构建配置说明](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-hvigor-build-profile-app/)
@@ -18,7 +32,11 @@
 zsh Scripts/build.zsh
 ```
 
-脚本按 SDK 清单选择本机已安装的最新完整工具链，也可通过 `JOBS_HARMONY_CLT_HOME` 显式指定已校验的 DevEco Studio 或 CLT 目录。`ohpm install` 执行 `hooks.postInstall`，检查本地 HAR、目录、翻译和启动资源。上述命令编译 unsigned HAP，设备调试使用 DevEco Studio 配置与目标设备相匹配的签名。 [华为命令行编译文档](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-command-line-building-app/)
+脚本按 SDK 清单选择本机已安装的最新完整工具链，也可通过 `JOBS_HARMONY_CLT_HOME` 显式指定已校验的 DevEco Studio 或 CLT 目录。`ohpm install` 执行 `hooks.postInstall`，检查本地 HAR、目录、翻译和启动资源。新克隆的工程默认生成未签名 HAP。 [华为命令行编译文档](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-command-line-building-app/)
+
+真机调试时，用 DevEco Studio 为设备生成签名。把 `app.signingConfigs` 数组中名为 `default` 的单个对象以标准 JSON 保存到工程根目录的 `signing.local.json`，仅允许本人读写（权限 `0600`）。该文件已被 Git 忽略，复制工程时也请排除。将 IDE 写入[共享配置](./build-profile.json5)的签名项和产品签名引用移除，保留其他工程设置。
+
+[Hvigor 插件](./hvigorfile.ts)优先使用本机已显式绑定的产品签名，否则在构建时将本地配置读入内存。[GitHub Actions](./.github/workflows/native-harmonyos-build.yml) 跳过本地文件，发现共享配置中仍有签名项或默认产品绑定了签名时会中止构建。
 
 ## 二、本地模块及回归 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

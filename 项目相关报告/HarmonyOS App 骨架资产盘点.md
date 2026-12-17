@@ -1,20 +1,21 @@
 # <span id="前言">HarmonyOS ArkTS App 骨架资产盘点</span>
 
-2026-12-12 主题配色。jobs_demo 的 ShellPalette.ets 集中明暗语义色，原有 paletteFor(theme, systemDark) 与 Palette 导出继续可用。界面沿用 ArkUI 状态与系统配置刷新。已在隔离工作副本构建 HAP。
-
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
 
 ---
 
-根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。包内目录为 18 个分组及 168 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
+2026-12-12 主题配色。jobs_demo 的 ShellPalette.ets 集中明暗语义色，原有 paletteFor(theme, systemDark) 与 Palette 导出继续可用。界面沿用 ArkUI 状态与系统配置刷新。已在隔离工作副本构建 HAP。
+
+根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。2026-12-15 包内目录为 19 个分组及 171 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
 
 ## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
-| 工程与安装 | Stage 入口使用 ArkTS 和 ArkUI。默认产品的编译 SDK、目标 API 和 Hvigor 插件随所选工具链，最低兼容 API 12。终端构建默认按本机 SDK 清单选版。真机调试由 `default` 产品引用本机 DevEco 生成的调试签名方案。OHPM 的 `hooks.postInstall` 校验 HAR 实际解析位置、目录、文案与资源。 | [构建配置](../build-profile.json5)、[构建入口](../Scripts/build.zsh)、[Ability](../entry/src/main/ets/entryability/EntryAbility.ets)、[安装钩子](../Scripts/postinstall.mjs) |
+| 首页 → 数据库 → [**JobsMobileDB**](../entry/src/main/ets/ui/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.ets](../entry/src/main/ets/ui/Sections/database/MobileDatabaseLab.ets) · [**Node-API**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/napi-introduction) · [本地库](../JobsByHarmonyPackages/JobsMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json)。未签名安装包已编译，运行待验。 |
+| 工程与安装 | Stage 入口使用 ArkTS 和 ArkUI。默认产品的编译 SDK、目标 API 和 Hvigor 插件随所选工具链，最低兼容 API 12。终端构建默认按本机 SDK 清单选版。新克隆默认不签名。本机 `default` 产品未显式绑定签名时，Hvigor 仅在构建期间加载 Git 忽略的 `signing.local.json`。GitHub Actions 跳过本地文件并拒绝共享签名配置。OHPM 的 `hooks.postInstall` 校验 HAR 实际解析位置、目录、文案与资源。 | [构建配置](../build-profile.json5)、[签名插件](../hvigorfile.ts)、[构建入口](../Scripts/build.zsh)、[Ability](../entry/src/main/ets/entryability/EntryAbility.ets)、[安装钩子](../Scripts/postinstall.mjs) |
 | 首页与开屏 | 本地图片开屏默认启用，可跳过。首页左侧打开抽屉，导航中间显示图标和双行标题，右侧功能菜单含搜索、全部展开或收缩、设置。首组默认展开，分组以编号、名称、条目数与状态展示，长按可管理置顶。 | [首页](../entry/src/main/ets/pages/Index.ets) |
 | 悬浮控件 | 首页显示蓝色时间、紫色列表跳转和橙色旋转计时入口。时钟默认开，轻点进入标题居中的世界时钟，原地长按 450 毫秒后松手直接关闭。设置中的「悬浮时间」可重新开启，沿用 `clock` 保存显隐。长按移动后松手吸边，拖回起点、取消或多指中断不会关闭。时制默认 24 小时，切换后持久化。紫色入口切换列表顶部与尾部，橙色入口点按暂停和恢复本次计时。 | [首页](../entry/src/main/ets/pages/Index.ets) |
 | 搜索 | 经右侧功能菜单进入独占搜索，显示输入框及取消。结果按实际首页分组和编号呈现，可按名称、类名及分组匹配。搜索历史保存在 Preferences，清空前确认，取消恢复原列表位置。 | [搜索](../entry/src/main/ets/pages/Index.ets) |
@@ -41,6 +42,7 @@
 
 | 验证项 | 证据范围 |
 | --- | --- |
+| 2026-12-14 构建签名隔离 | CLT API 24 模拟 GitHub Actions，在本地签名文件格式无效时仍生成未签名 HAP。DevEco Studio API 26 命令行在无签名配置时也成功构建。两套工具链均通过工作流的压缩包、包名、字节码和目录资源校验。共享签名配置在 CI 模式下被拒绝，本地用虚构证书路径复现 `00303107`。未使用真实证书，签名安装待复验。 |
 | 2026-12-13 首页时钟 | API 26 隔离构建与签名通过（HAP SHA-256 前 12 位 `d2a5a4a719ce`）。从首页源码提取触摸与点击逻辑，模拟短按、长按阈值、轻微抖动、拖动吸边、拖回、拖动取消、长按取消、多指、提前移动及计时异常，共 10 项通过。无 HDC 目标，模拟器首次启动待许可，设备手势、世界时钟标题位置和重启持久化待验。 |
 | 2026-12-02 真机调试签名与安装 | 原工程的 `default` 产品关联了 DevEco 已保存的 `default` 调试签名。API 26 构建与签名 HAP 压缩校验通过，已从 Finder 右键脚本安装到 USB 真机。首次启动遇锁屏，HDC 返回 10106102。用户解锁后重试启动，HDC 返回成功，`EntryAbility` 实测为 `FOREGROUND`。 |
 | 2026-12-02 动态选择鸿蒙工具链 | MacOS 默认选中 DevEco Studio 的 API 26，显式指定 CLT 可选 API 24。两套工具链分别完成本地 HAR 校验、ArkTS 编译和未签名 HAP 压缩校验，产物目标 API 分别为 26 和 24，最低兼容 API 均为 12。DevEco Studio 已在原工程成功同步，后续签名和真机结果见上行。 |
@@ -51,7 +53,7 @@
 | 独立构建 | 在改名后的独立源码快照中，用 DevEco CLI 6.1.1.280、SDK API 24、JDK 17 完成 OHPM 安装、postInstall、ArkTS 编译和 HAP 打包 |
 | 包内容 | unsigned HAP 压缩校验、应用标识 `com.jobs.harmonyos`、ArkTS 字节码和随包目录资源已核查。HAP、日志与摘要见本机 `build/LanguageSplitRegression/` |
 | 运行 | HarmonyOS 6.1.1（API 24）模拟器已完成安装和界面检查。API 26 USB 真机已确认签名安装及前台启动，设备联网和平台特有手势待验。 |
-| 托管构建 | workflow 语义及脚本在本机校验，GitHub 托管运行待触发。 [HarmonyOS Actions](../.github/workflows/native-harmonyos-build.yml) |
+| 托管构建 | [第 2 次构建](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/actions/runs/49206535415)在 `SignHap` 阶段因缺少开发机签名材料报 `00303107`。修复后的[未签名构建流程](../.github/workflows/native-harmonyos-build.yml)待同一提交在 GitHub 托管环境复验。 |
 
 ## 四、<span id="profile-interactions-20261128">头像与认证本地 HAR</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -80,6 +82,6 @@ DevEco CLI 6.1.1.280／API 24 在隔离工程中完成三个本地 HAR 解析、
 
 当前源码按首页 Section 整理。19 个原有分组的路由 ID、排序、初始值、偏好键和页面打开／退出方式沿用现有实现。具体 Demo 与跨组共享源码见[分组源码导航](<../entry/src/main/ets/ui/Sections/README.md>)。
 
-隔离副本的安装后检查已验证本地 HAR、170 项 Demo 条目、翻译与打包资源。已核对移动模块的引用。HAP 编译和设备运行待验。
+2026-12-15 隔离副本检查已验证本地模块、171 项目录、翻译与打包资源。未签名安装包构建通过，设备运行待验。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

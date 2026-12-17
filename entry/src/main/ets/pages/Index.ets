@@ -12,6 +12,7 @@ import { NetworkLab } from '../ui/Sections/networking/NetworkLab';
 import { TimerCenter } from '../ui/Sections/timers/TimerCenter';
 import { MessageLab } from '../ui/Sections/feature-pages/MessageLab';
 import { JobsMessageItem } from 'jobs_advanced_messages';
+import { MobileDatabaseLab } from '../ui/Sections/database/MobileDatabaseLab';
 import { GridLab } from '../ui/Sections/basic-navigation/GridLab';
 
 const home: string = '@home';
@@ -943,6 +944,8 @@ struct Index {
           });
         } else if (id === 'JobsAvatarHistoryDemoVC' || id === 'JobsAppDoorDemoVC') {
           ProfileInteractionsLab({ demoId: id, palette: this.color(), localize: (label: string) => this.text(label) });
+        } else if (id === 'JobsMobileDBDemo') {
+          MobileDatabaseLab({ palette: this.color(), localize: (label: string) => this.text(label) });
         } else if (id === 'JobsMediaGridDemo' || id === 'JobsMomentsGridDemo') {
           GridLab({ palette: this.color(), moments: id === 'JobsMomentsGridDemo' });
         } else if (implementedKind(id) === 'network') {

@@ -12,7 +12,7 @@
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 54 | 0 | 6 | 110 | 170 |
+| 55 | 0 | 6 | 110 | 171 |
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../JobsByHarmonyPackages/jobs_demo/src/main/ets/DemoCore.ets)
 
@@ -29,6 +29,7 @@
 | 微应用与容器技术学习 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
 | 微应用与容器技术学习 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
 | 微应用与容器技术学习 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 数据库 | [**JobsMobileDB**](../entry/src/main/ets/ui/Sections/database/README.md) | `JobsMobileDBDemo` | 已接入 | [MobileDatabaseLab.ets](../entry/src/main/ets/ui/Sections/database/MobileDatabaseLab.ets) | 离线消息、回执和账号隔离 | — | 未签名安装包已编译，运行待验。 |
 | 数据库 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/Sections/shared/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataDemoVC.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
 | 数据库 | FMDB示例 | `FMDBDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/Sections/shared/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/Demo@FMDB.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |
 | 数据库 | Realm示例 | `JobsRealmDemoVC` | 已接入 | [DemoLabs.ets](../entry/src/main/ets/ui/Sections/shared/DemoLabs.ets) | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmDemoVC.swift>) · 调试入口有截图 | 实屏已打开，同一 CRUD 界面，数据走 Preferences |

@@ -5,6 +5,7 @@ build/
 **/oh_modules/
 node_modules/
 local.properties
+/signing.local.json
 *.iml
 *.hap
 *.app
