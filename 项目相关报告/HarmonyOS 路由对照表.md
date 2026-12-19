@@ -2,13 +2,22 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、范围](#jobs-toc-heading-1)
+- [二、逐路由](#jobs-toc-heading-2)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
 与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./HarmonyOS App 骨架资产盘点.md>)。
 
-## 一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
@@ -18,7 +27,7 @@
 
 2026-12-02 逐条核对 168 个路由 ID。Swift 调试入口截图用于核对目标控制器。猿题库的九种 HTTP 方法已从正式列表逐条进入，核对标题与操作按钮。鸿蒙实屏状态来自模拟器到达页面、读取页面结构和截图，具体操作验收单独注明。
 
-## 二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 分组 | Swift UIKit 入口 | 控制器 ID | 状态 | 本工程 | 说明 | Swift 源码与实屏 | 鸿蒙复查 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

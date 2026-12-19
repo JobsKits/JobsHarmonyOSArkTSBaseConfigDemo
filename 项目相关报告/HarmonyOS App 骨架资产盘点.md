@@ -2,7 +2,20 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、入口及状态](#jobs-toc-heading-1)
+- [二、Demo 移植边界](#jobs-toc-heading-2)
+- [三、验证记录](#jobs-toc-heading-3)
+- [四、头像与认证本地 HAR](#profile-interactions-20261128)
+- [消息 Demo 与本地进阶列表](#advanced-messages-20261129)
+- [九宫格与朋友圈](#media-grid-20261204)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -10,7 +23,7 @@
 
 根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。2026-12-15 包内目录为 19 个分组及 171 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
 
-## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
@@ -28,7 +41,7 @@
 | 微应用白名单桥接 | 从首组进入本地 ArkWeb 教学页。默认加载随包 HTML，宿主仅开放读取宿主信息和保存草稿，保存前校验 1–140 字。草稿保存在本机 Preferences，重新加载时恢复，页面退出时注销 JS 接口。 | [ArkTS 宿主](../entry/src/main/ets/ui/Sections/micro-apps/MicroAppLab.ets)、[业务页](../entry/src/main/resources/rawfile/microapp-lesson.html) |
 | 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
-## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 计时与控件使用原生 ArkUI。计时按绝对截止时间推进，控件使用本地状态和事件处理。
 - 五个数据库入口通过系统 Preferences 分开保存记录，支持新增、查询、编辑、删除及清空。关系数据库引擎及 Swift 专有 SDK 待适配。
@@ -38,7 +51,7 @@
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录和本地依赖校验通过。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
-## 三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 验证项 | 证据范围 |
 | --- | --- |
