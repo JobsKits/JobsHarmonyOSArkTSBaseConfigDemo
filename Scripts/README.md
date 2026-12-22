@@ -2,6 +2,10 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 前言
+
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - [项目级 Skills 安装](./ScriptsByAI.command/README.md) 使用 Node.js、npx 和 Skills CLI 安装并更新本工程需要的规则。
 - [构建入口](./build.zsh) 使用 zsh、DevEco 工具链和 JDK，先安装本地依赖，再调用 Hvigor 生成调试 HAP。
 - [安装后检查](./postinstall.mjs) 由 OHPM 使用 Node.js 运行，核对本地包、目录和资源。

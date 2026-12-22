@@ -7,9 +7,10 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、入口及状态](#jobs-toc-heading-1)
-- [二、Demo 移植边界](#jobs-toc-heading-2)
-- [三、验证记录](#jobs-toc-heading-3)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、入口及状态](#jobs-toc-heading-2)
+- [二、Demo 移植边界](#jobs-toc-heading-3)
+- [三、验证记录](#jobs-toc-heading-4)
 - [四、头像与认证本地 HAR](#profile-interactions-20261128)
 - [消息 Demo 与本地进阶列表](#advanced-messages-20261129)
 - [九宫格与朋友圈](#media-grid-20261204)
@@ -19,14 +20,17 @@
 
 ---
 
-2026-12-12 主题配色。jobs_demo 的 ShellPalette.ets 集中明暗语义色，原有 paletteFor(theme, systemDark) 与 Palette 导出继续可用。界面沿用 ArkUI 状态与系统配置刷新。已在隔离工作副本构建 HAP。
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。2026-12-15 包内目录为 19 个分组及 171 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
+> 当前总行数：55（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+根据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。2026-12-20 包内目录为 19 个分组及 172 条导航路由。各条目的界面、实现及验证状态见 [逐路由对照](<./HarmonyOS 路由对照表.md>)。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
+| 首页 → 直播项目相关 → [JobsRemoteKits](../entry/src/main/ets/ui/Sections/live-media/README.md) | 默认未共享。拒绝后继续观看，允许 30 秒内可点击练习画布，收回或过期后拒绝输入，停止时清屏。离页释放页面，授权与画面不持久化。仅在本地演示，未接入跨网会话、系统录屏或键鼠。 | [路由](../entry/src/main/ets/pages/Index.ets) · [JobsRemoteKitsLab.ets](../entry/src/main/ets/ui/Sections/live-media/JobsRemoteKitsLab.ets) · [内置资源](../entry/src/main/resources/rawfile/jobsremote.html)。本地资源校验和未签名 HAP 构建通过。调试签名证书已过期，设备运行待验。 |
 | 首页 → 数据库 → [**JobsMobileDB**](../entry/src/main/ets/ui/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.ets](../entry/src/main/ets/ui/Sections/database/MobileDatabaseLab.ets) · [**Node-API**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/napi-introduction) · [本地库](../JobsByHarmonyPackages/JobsMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json)。未签名安装包已编译，运行待验。 |
 | 工程与安装 | Stage 入口使用 ArkTS 和 ArkUI。默认产品的编译 SDK、目标 API 和 Hvigor 插件随所选工具链，最低兼容 API 12。终端构建默认按本机 SDK 清单选版。新克隆默认不签名。本机 `default` 产品未显式绑定签名时，Hvigor 仅在构建期间加载 Git 忽略的 `signing.local.json`。GitHub Actions 跳过本地文件并拒绝共享签名配置。OHPM 的 `hooks.postInstall` 校验 HAR 实际解析位置、目录、文案与资源。 | [构建配置](../build-profile.json5)、[签名插件](../hvigorfile.ts)、[构建入口](../Scripts/build.zsh)、[Ability](../entry/src/main/ets/entryability/EntryAbility.ets)、[安装钩子](../Scripts/postinstall.mjs) |
 | 首页与开屏 | 本地图片开屏默认启用，可跳过。首页左侧打开抽屉，导航中间显示图标和双行标题，右侧功能菜单含搜索、全部展开或收缩、设置。首组默认展开，分组以编号、名称、条目数与状态展示，长按可管理置顶。 | [首页](../entry/src/main/ets/pages/Index.ets) |
@@ -41,7 +45,7 @@
 | 微应用白名单桥接 | 从首组进入本地 ArkWeb 教学页。默认加载随包 HTML，宿主仅开放读取宿主信息和保存草稿，保存前校验 1–140 字。草稿保存在本机 Preferences，重新加载时恢复，页面退出时注销 JS 接口。 | [ArkTS 宿主](../entry/src/main/ets/ui/Sections/micro-apps/MicroAppLab.ets)、[业务页](../entry/src/main/resources/rawfile/microapp-lesson.html) |
 | 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 计时与控件使用原生 ArkUI。计时按绝对截止时间推进，控件使用本地状态和事件处理。
 - 五个数据库入口通过系统 Preferences 分开保存记录，支持新增、查询、编辑、删除及清空。关系数据库引擎及 Swift 专有 SDK 待适配。
@@ -51,7 +55,9 @@
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录和本地依赖校验通过。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+2026-12-12 主题配色。jobs_demo 的 ShellPalette.ets 集中明暗语义色，原有 paletteFor(theme, systemDark) 与 Palette 导出继续可用。界面沿用 ArkUI 状态与系统配置刷新。已在隔离工作副本构建 HAP。
 
 | 验证项 | 证据范围 |
 | --- | --- |

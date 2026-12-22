@@ -35,9 +35,10 @@ function visit(items) {
   }
 }
 assert.equal(catalog.length, 19);
-assert.equal(catalog.flatMap(group => group.children).length, 146);
+assert.equal(catalog.flatMap(group => group.children).length, 147);
 visit(catalog);
-assert.equal(ids.size - catalog.length, 171);
+assert.equal(ids.size - catalog.length, 172);
+assert(catalog.find(group => group.id === 'live-media').children.some(item => item.id === 'JobsRemoteKitsDemo'));
 assert(catalog.find(group => group.id === 'database').children.some(item => item.id === 'JobsMobileDBDemo'));
 const mobile = await json('JobsByHarmonyPackages/JobsMobileDB/oh-package.json5');
 assert.equal(mobile.name, 'jobs_mobile_db');
@@ -52,7 +53,7 @@ for (const abi of ['arm64-v8a', 'x86_64']) {
   assert.equal(so.readUInt16LE(18), abi === 'arm64-v8a' ? 183 : 62, path);
 }
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
-for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'microapp-lesson.html', 'welcome_video.mp4']) {
+for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'jobsremote.html', 'microapp-lesson.html', 'welcome_video.mp4']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
 }
-console.log('HarmonyOS postInstall verified the local HARs, 171 Demo routes, translations and Jobs assets.');
+console.log('HarmonyOS postInstall verified the local HARs, 172 Demo routes, translations and Jobs assets.');

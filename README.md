@@ -39,15 +39,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **JobsHarmonyOSArkTSBaseConfigDemo** 是 Jobs 维护的鸿蒙原生示例工程。适合从一个交互开始，沿着 ArkUI 页面、HAR 组件和系统服务理解功能如何落地。
 
-这套原生 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/harmonyos/) 功能实验室使用 [**ArkTS 与 ArkUI**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkui-overview) 和 Stage 应用模型。工程包含自己的源码、资源和本地 HAR，可单独复制并构建。
-
-第一次打开应用，可以先在「微应用与容器技术学习」中保存草稿，重载后观察网页如何从宿主取回数据。再进入「九宫格」试编辑和预览。
-
-首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<./entry/src/main/ets/ui/Sections/README.md>)。
-
 ## 一、<span id="build">构建和运行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+这套原生 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/harmonyos/) 功能实验室使用 [**ArkTS 与 ArkUI**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkui-overview) 和 Stage 应用模型。工程包含自己的源码、资源和本地 HAR，可单独复制并构建。
 
 - **应用入口**　在 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 打开工程并选择 [entry](./entry/) 模块，应用包名为 `com.jobs.harmonyos`。
 - **系统要求**　最低兼容 API 12。编译 SDK 和 Hvigor 插件使用当前 DevEco 工具链。目标 API 留空时默认跟随编译 SDK，也可在[构建配置](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-hvigor-build-profile-app/)中显式指定。
@@ -99,6 +97,12 @@ flowchart TD
 
 ## 三、<span id="guide">功能实验室</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+第一次打开应用，可以先在「微应用与容器技术学习」中保存草稿，重载后观察网页如何从宿主取回数据。再进入「九宫格」试编辑和预览。
+
+从「直播项目相关」打开 [JobsRemoteKits](./entry/src/main/ets/ui/Sections/live-media/README.md)，在同一台设备上轮流扮演共享者和观看者。先拒绝，再授权 30 秒。点击练习画布后收回控制，再次点击可核对拦截。仅操作内置画布，不会控制系统或连接远端。本地资源校验和未签名 HAP 构建通过。调试签名证书已过期，设备运行待验。
+
+首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<./entry/src/main/ets/ui/Sections/README.md>)。
+
 ### 3.1、<span id="home">首页、搜索与设置</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 首次进入可跳过图片开屏，默认展开首组。右上菜单提供搜索、全部展开或收缩和设置。按标题、分组或控制器 ID 搜索，取消时恢复首页位置。长按条目管理置顶，从左上抽屉进入最近使用。主题默认跟随系统，点按设置行可切换白天或黑夜。
@@ -129,7 +133,7 @@ flowchart TD
 
 「Core Data」「FMDB」「Realm」「WCDB」「ObjectBox」几个入口用系统 Preferences 分开存放样例，支持新增、查询、编辑、删除和清空。要看 SQLite 的实际读写和重复回执，请进入 [MobileDatabaseLab.ets](./entry/src/main/ets/ui/Sections/database/MobileDatabaseLab.ets)。
 
-从首页 → 数据库 → [**JobsMobileDB**](./entry/src/main/ets/ui/Sections/database/README.md) 进入离线消息演示。[本地库](./JobsByHarmonyPackages/JobsMobileDB/README.md)通过 Node-API 桥接 SQLite，向 ArkTS 提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。未签名安装包已编译，运行待验。[验证记录](./项目相关报告/JobsMobileDB/verification.json)
+从首页 → 数据库 → [**JobsMobileDB**](./entry/src/main/ets/ui/Sections/database/README.md) 进入离线消息演示。[本地库](./JobsByHarmonyPackages/JobsMobileDB/README.md)通过 Node-API 桥接 SQLite，向 ArkTS 提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。未签名安装包已编译，运行待验。[验证记录](./.项目相关报告/JobsMobileDB/verification.json)
 
 默认账号为 A，每页 50 条。切换到 B 可以检查账号隔离，确认清空只影响当前模拟账号。测速单独落库。演示使用 `JobsMobileDB 0.1.0-dev` 和 `SQLite 3.53.0`，请用样例数据。
 
@@ -199,7 +203,7 @@ flowchart TD
 
 ## 七、<span id="scale">依赖与项目统计</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-19，[随包目录](./entry/src/main/resources/rawfile/catalog.json)含 19 组、171 个路由 ID（146 个一级入口、25 个二级入口），包括 6 个子目录。55 项已接入，110 项仍待移植。
+截至 2026-12-20，[随包目录](./entry/src/main/resources/rawfile/catalog.json)含 19 组、172 个路由 ID（147 个一级入口、25 个二级入口），包括 6 个子目录。56 项已接入，110 项仍待移植。
 
 ### 7.1、<span id="dependencies">工具链与直接依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

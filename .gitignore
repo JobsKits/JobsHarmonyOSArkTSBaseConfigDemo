@@ -1,18 +1,25 @@
+# 鸿蒙 ArkTS 基础工程忽略本机配置、依赖、编译产物及签名材料。
+# IDE 设置、Hvigor 缓存和构建目录。
 .idea/
 .hvigor/
 **/build/
 build/
+# 通过 ohpm 与 Node.js 包管理器安装的依赖。
 **/oh_modules/
 node_modules/
+# 本机 SDK 路径、签名配置与工程设置。
 local.properties
 /signing.local.json
 *.iml
+# 构建生成的鸿蒙应用包和库。
 *.hap
 *.app
 *.har
+# 证书和签名材料保留在签名环境。
 *.p12
 *.cer
 *.p7b
+# 工具链生成的构建配置。
 **/BuildProfile.ets
 
 # ScriptsByAI — 本机项目级 Codex Skills

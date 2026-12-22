@@ -7,27 +7,32 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、范围](#jobs-toc-heading-1)
-- [二、逐路由](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、范围](#jobs-toc-heading-2)
+- [二、逐路由](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：185（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./HarmonyOS App 骨架资产盘点.md>)。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 55 | 0 | 6 | 110 | 171 |
+| 56 | 0 | 6 | 110 | 172 |
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../JobsByHarmonyPackages/jobs_demo/src/main/ets/DemoCore.ets)
 
 2026-12-02 逐条核对 168 个路由 ID。Swift 调试入口截图用于核对目标控制器。猿题库的九种 HTTP 方法已从正式列表逐条进入，核对标题与操作按钮。鸿蒙实屏状态来自模拟器到达页面、读取页面结构和截图，具体操作验收单独注明。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 分组 | Swift UIKit 入口 | 控制器 ID | 状态 | 本工程 | 说明 | Swift 源码与实屏 | 鸿蒙复查 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -124,6 +129,7 @@
 | Pods集成@网络请求适用示例 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Alamofire/Demo@Alamofire.swift>) · 调试入口有截图 | 实屏确认占位 |
 | 3rd集成@区分设备条件编译 | 🚀 Unity | `UnityDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift>) · 需真机 | 实屏确认占位 |
 | 3rd集成@区分设备条件编译 | 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift>) · 调试入口有截图 | 实屏确认占位 |
+| 直播项目相关 | JobsRemoteKits | `JobsRemoteKitsDemo` | 已接入 | [JobsRemoteKitsLab.ets](../entry/src/main/ets/ui/Sections/live-media/JobsRemoteKitsLab.ets) | 本机授权与坐标验证 | — | 未签名 HAP 已构建，运行待验 |
 | 直播项目相关 | ⏺️ 本地录制到系统相册 | `HKLocalRecordVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift>) · 调试入口有截图 | 实屏确认占位 |
 | 直播项目相关 | 🌘 直播间@滚动留言 | `LiveCommentDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift>) · 调试入口有截图 | 实屏确认占位 |
 | 直播项目相关 | 📺 直播推流 | `HKLiveVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@直播推流.swift>) · 调试入口有截图 | 实屏确认占位 |

@@ -4,7 +4,33 @@
     ".jobs-markdown-toc/README.md",
     "README.md",
     "Scripts/ScriptsByAI.command/README.md",
-    "项目相关报告/HarmonyOS App 骨架资产盘点.md",
-    "项目相关报告/HarmonyOS 路由对照表.md"
+    ".项目相关报告/HarmonyOS App 骨架资产盘点.md",
+    ".项目相关报告/HarmonyOS 路由对照表.md"
+  ],
+  "countOnly": [
+    "JobsByHarmonyPackages/JobsMobileDB/README.md",
+    "Scripts/README.md",
+    "Scripts/【MacOS】🧪设备巡检.command/README.md",
+    "entry/src/main/ets/ui/Sections/README.md",
+    "entry/src/main/ets/ui/Sections/basic-navigation/README.md",
+    "entry/src/main/ets/ui/Sections/database/README.md",
+    "entry/src/main/ets/ui/Sections/device-integrations/README.md",
+    "entry/src/main/ets/ui/Sections/external-packages/README.md",
+    "entry/src/main/ets/ui/Sections/feature-pages/README.md",
+    "entry/src/main/ets/ui/Sections/iconfont/README.md",
+    "entry/src/main/ets/ui/Sections/jx-segmented-view/README.md",
+    "entry/src/main/ets/ui/Sections/labels/README.md",
+    "entry/src/main/ets/ui/Sections/live-media/README.md",
+    "entry/src/main/ets/ui/Sections/micro-apps/README.md",
+    "entry/src/main/ets/ui/Sections/navigation/README.md",
+    "entry/src/main/ets/ui/Sections/networking/README.md",
+    "entry/src/main/ets/ui/Sections/other/README.md",
+    "entry/src/main/ets/ui/Sections/shared/README.md",
+    "entry/src/main/ets/ui/Sections/system-hardware/README.md",
+    "entry/src/main/ets/ui/Sections/system-ui/README.md",
+    "entry/src/main/ets/ui/Sections/text/README.md",
+    "entry/src/main/ets/ui/Sections/timers/README.md",
+    "entry/src/main/ets/ui/Sections/utilities/README.md",
+    "entry/src/main/ets/ui/Sections/visual-effects/README.md"
   ]
 }
