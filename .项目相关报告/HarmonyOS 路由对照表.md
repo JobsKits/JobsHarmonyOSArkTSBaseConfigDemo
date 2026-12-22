@@ -20,7 +20,7 @@
 
 > 当前总行数：185（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./HarmonyOS App 骨架资产盘点.md>)。
+与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) 使用同一控制器 ID。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./HarmonyOS App 骨架资产盘点.md>)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
